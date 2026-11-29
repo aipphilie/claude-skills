@@ -70,8 +70,9 @@ def make_mix(output,meta):
         count=min(len(sound),len(mix)-at)
         mix[at:at+count]+=sound[:count]*gain
     proc=subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','1','-ar',str(RATE),
-                         '-i','-','-af','loudnorm=I=-16:TP=-1.5:LRA=7:dual_mono=true',
-                         '-ar',str(RATE),'-c:a','aac','-b:a','144k',str(output)],
+                         '-i','-','-af','loudnorm=I=-16:TP=-1.8:LRA=7:dual_mono=true,'
+                         'aresample=176400,alimiter=limit=.43:attack=4:release=60:level=false:latency=true',
+                         '-ar',str(RATE),'-c:a','aac','-b:a','192k',str(output)],
                         input=np.clip(mix,-.99,.99).astype('<f4').tobytes())
     proc.check_returncode()
     stamps=[round(t*1000) for t in chapters+[duration]]
