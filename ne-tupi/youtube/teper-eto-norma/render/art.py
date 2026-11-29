@@ -182,8 +182,8 @@ def table(d,x,y,props=''):
                 line(d,[(x+dx-14,y+dy-12+k*10),(x+dx+14,y+dy-12+k*10)],GRAY,2)
         line(d,[(x+254,y-38),(x+317,y-69)],GRAY,8)
         line(d,[(x+301,y-61),(x+329,y-77)],RUST,17)
-    if props=='dinner':
-        pizza(d,x,y-43,.58)
+    if props in ('dinner','dinner_last'):
+        pizza(d,x,y-43,.58,props=='dinner_last')
         for dx in (-276,276):
             d.ellipse((x+dx-43,y-108,x+dx+43,y-58),fill=WHITE,outline=INK,width=4)
             box(d,(x+dx+65,y-125,x+dx+92,y-73),BLUE,9,INK,3)
@@ -254,7 +254,7 @@ def calendar(d, x, y, mode, text, u):
 ARENA = {'finish_break','finish','workers','finish_move','trophy','water','ribbon_table'}
 ROOM = {'door_empty','door_year','doorbell','door_guest','empty','pizza','echo','bowl','phone','switch',
         'furnished','bubble','hall','socks','wifi','table_now','table_then','chair','counter','boxes',
-        'photo','two_plates','dinner','pizza_last','drawer'}
+        'photo','two_plates','dinner','dinner_last','pizza_last','drawer'}
 CHATS = {'chat','draft','erase','voice','chat_send','chat_reply','sms'}
 DATES = {'calendar','calendar_squeeze','weeks','day','friday','later'}
 
@@ -324,7 +324,9 @@ def room_scene(im, mode, u, duration):
         if mode=='pizza':
             box(d,(865,751,1079,863),'#c99d72',9,INK,6)
             line(d,[(964,753),(964,790)],'#f4d5a4',16)
-            hero(im,974,841,503,u,'sit')
+            hero(im,974,919,503,u,'sit')
+            box(d,(865,809,1079,889),'#bf9068',8,INK,6)
+            line(d,[(963,810),(963,844)],'#f4d5a4',15)
             pizza(d,1290,816,.6)
         elif mode in ('photo','two_plates'):
             box(d,(747,291,1656,900),WHITE,9,INK,7)
@@ -353,9 +355,9 @@ def room_scene(im, mode, u, duration):
     if mode=='pizza_last':
         pizza(d,1230,623,1.6,True)
         return
-    if mode in ('table_now','table_then','dinner','drawer','counter','chair'):
+    if mode in ('table_now','table_then','dinner','dinner_last','drawer','counter','chair'):
         x,y=1200,746
-        if mode=='dinner':
+        if mode in ('dinner','dinner_last'):
             hero(im,905,866,452,u,'sit')
             hero(im,1522,865,445,u+.4,'sit',True)
         elif mode=='chair':
@@ -364,7 +366,8 @@ def room_scene(im, mode, u, duration):
             box(d,(1149,714,1529,785),'#d2ac78',10,INK,8)
         elif mode in ('counter','table_now'):
             hero(im,1316,879,546,u,'point' if mode=='table_now' else 'hold',True)
-        table(d,x,y,'work' if mode=='table_now' else 'dinner' if mode in ('dinner','table_then') else '')
+        props={'table_now':'work','table_then':'dinner','dinner':'dinner','dinner_last':'dinner_last'}
+        table(d,x,y,props.get(mode,''))
         if mode=='drawer':
             shift=ease(u/.76)*110
             box(d,(985,748+shift,1420,825+shift),'#956449',14,INK,7)
@@ -490,7 +493,7 @@ def visuals(mode,text,u,duration):
         im=first
     elif mode in ROOM:
         im=backdrop('empty' if mode in ('door_empty','empty','pizza','echo','photo','two_plates','boxes')
-                    else 'evening' if mode in ('doorbell','door_guest','dinner','pizza_last','drawer')
+                    else 'evening' if mode in ('doorbell','door_guest','dinner','dinner_last','pizza_last','drawer')
                     else 'room').copy()
         room_scene(im,mode,u,duration)
     else:
