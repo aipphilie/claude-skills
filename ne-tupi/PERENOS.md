@@ -79,6 +79,7 @@
 | Карусели | `ne-tupi/karuseli/` (+ `PRAVILA-KARUSELEY.md`), `ne-tupi/threads/` |
 | EN-версии для США | `ne-tupi/usa/` |
 | YouTube длинные | `ne-tupi/youtube/` |
+| 3D-проба монтажа для YouTube | `ne-tupi/youtube/proby-3d/stol/` |
 | Оформление профилей, NE VPN | `ne-tupi/branding/` |
 | Память старого проекта | `ne-tupi/pamyat/` |
 
