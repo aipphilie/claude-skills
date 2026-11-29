@@ -36,7 +36,8 @@ def main():
     events=[(shot['t'],shot['sfx']) for shot in shots if shot['sfx']]
     t={shot['name']:shot['t'] for shot in shots}
     events.extend((t['suitcase']+j*.1+.25,'key' if j==0 else 'pop') for j in range(3))
-    events.extend([(t['keys']+.25,'click'),(t['cloth']+.36,'swipe'),(t['beach']+.42,'wave'),
+    events.extend((t['stamp']+j*.23,'click') for j in range(3))
+    events.extend([(t['lock']+.66,'key'),(t['keys']+.25,'click'),(t['cloth']+.36,'swipe'),(t['beach']+.42,'wave'),
                    (t['turn']+.38,'snapshot'),(t['need']+.39,'click'),(t['leave']+.53,'fall')])
     effects={}
     for time,name in events:

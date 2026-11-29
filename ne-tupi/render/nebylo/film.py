@@ -278,10 +278,16 @@ def card(C,u,cue):
         objects(C,u,index)
     elif cue in ('stamp','none'):
         scattered(C,u+.3)
-        stamp(C,u+.08,'НЕ БЫЛО',540,855,152,RED,-13)
+        if cue=='stamp':
+            for j, (x, y) in enumerate(((232,922),(553,799),(843,939))):
+                stamp(C,u+.06-j*.23,'НЕ БЫЛО',x,y,50,RED,-18+17*j)
+        else:
+            stamp(C,u+.08,'НЕ БЫЛО',540,855,152,RED,-13)
         heading(C,u,'А ВОТ И ПОДВОХ' if cue=='stamp' else 'ЭТОГО НЕ БЫЛО',size=110)
     elif cue=='lock':
         lock(C,u,True)
+        k=eo(u/.69)
+        put(C,key_image(),lerp(182,456,k),lerp(1050,877,k),.63,lerp(-20,6,k))
         heading(C,u,'А В ГОЛОВЕ…',size=112)
     elif cue in ('breakfast','cloth'):
         home_room(C,u,cue=='cloth')
@@ -354,6 +360,10 @@ def card(C,u,cue):
         man(C,'point',u,325,1330,.47)
     elif cue=='mate':
         man(C,'call',u,428,1300,.76)
+        d=A(C)
+        d.rounded_rectangle((546,730,610,848),12,fill=INK)
+        d.rounded_rectangle((553,740,603,830),7,fill=YEL)
+        d.ellipse((572,834,583,845),fill=YEL)
         for i in range(3):
             r=50+i*32+10*math.sin(u*9-i)
             A(C).arc((700-r,832-r,700+r,832+r),-49,48,fill=LEATHER,width=7)
@@ -441,7 +451,7 @@ def main():
         return
     args.output.parent.mkdir(parents=True,exist_ok=True)
     cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r',str(FPS),'-i','-',
-         '-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p',str(args.output)]
+         '-c:v','libx264','-threads','3','-preset','veryfast','-crf','18','-tune','animation','-pix_fmt','yuv420p',str(args.output)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as process:
         for i in range(args.start,args.end if args.end is not None else duration):
             process.stdin.write(engine.frame(i/FPS).tobytes())

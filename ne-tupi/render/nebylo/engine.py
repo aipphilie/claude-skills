@@ -6,35 +6,17 @@ PUSH_FLIP = False
 SHOTS = []
 
 ACTION = {'push', 'zoomthru', 'door', 'bodywipe', 'drop', 'clothwipe', 'screenfold'}; PRE, POST = 0.10, 0.30
-CARD_RGB = Image.new('RGB', (CW, CH), CARD)
-def _pattern(layer_):
-    W2 = CW * 2; im = Image.new('RGBA', (W2, CH), (0, 0, 0, 0)); d = ImageDraw.Draw(im); rnd = random.Random(7 + layer_)
-    if layer_ == 0:
-        for x in range(0, W2, 54):
-            for y in range(0, CH, 54): d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(243,241,236))
-    else:
-        for j in range(30):
-            x = rnd.randint(0, W2); y = rnd.randint(0, CH); r = rnd.randint(70, 190); d.ellipse([x - r, y - r, x + r, y + r], fill=(249,247,241))
-            if x < 200: d.ellipse([x + W2 - r, y - r, x + W2 + r, y + r], fill=(249,247,241))
-    return im
-PAT = [_pattern(0), _pattern(1)]; SPEED = (18, 60)
+# Статичная бумага не мерцает в паузах. Перемещения оставлены самим предметам.
+PAPER_FRAME = Image.new('RGB', (CW, CH), 'white')
+d = ImageDraw.Draw(PAPER_FRAME)
+for y in range(332, 1380, 61):
+    for x in range(112, 980, 61):
+        d.ellipse((x-1, y-1, x+1, y+1), fill=(250,249,246))
+
 def depth(C, u):
-    """сцена на белом → фон с параллаксом + мягкая тень + лёгкий наезд переднего плана"""
-    rgb = C.convert('RGB'); diff = ImageChops.difference(rgb, CARD_RGB).convert('L')
-    small = diff.resize((CW // 8, CH // 8), Image.BILINEAR)
-    if small.point(lambda v: 255 if v > 8 else 0).histogram()[255] > 0.8 * (CW // 8) * (CH // 8): return C      # сплошной цветной фон — без параллакса
-    m = diff.point(lambda v: 0 if v < 2 else min(255, v * 60))
-    out = Image.new('RGBA', (CW, CH), CARD + (255,))
-    for l in (1, 0):
-        off = int(u * SPEED[l]) % CW; out.alpha_composite(PAT[l].crop((off, 0, off + CW, CH)))
-    z = 1 + 0.035 * clamp(u / 1.5)
-    sh = m.resize((CW // 4, CH // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4)).resize((CW, CH), Image.BILINEAR)
-    shadow = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); shadow.putalpha(sh.point(lambda v: int(v * 0.2)))
-    fg = C.copy(); fg.putalpha(m)
-    if z > 1.001:
-        w, h = int(CW * z), int(CH * z); ox, oy = (w - CW) // 2, int((h - CH) * 0.45)
-        fg = fg.resize((w, h), Image.BILINEAR).crop((ox, oy, ox + CW, oy + CH)); shadow = shadow.resize((w, h), Image.BILINEAR).crop((ox, oy, ox + CW, oy + CH))
-    out.alpha_composite(shadow, (16, 20)); out.alpha_composite(fg); return out
+    rgb = C.convert('RGB')
+    return ImageChops.multiply(rgb, PAPER_FRAME).convert('RGBA')
+
 def shot_at(t):
     i = max(j for j in range(len(SHOTS)) if SHOTS[j]['t'] <= t); return i, SHOTS[i]
 def card_of(j, t):
@@ -163,9 +145,6 @@ def subs(F, t):
                     ImageDraw.Draw(F).rounded_rectangle([cx - w2, y - h2, cx + w2, y + h2], radius=16, fill=YEL, outline=INK, width=5)
             for im, cur, sc, cx in pos: put(F, im, cx, y, sc * sc0)
             return
-GRAIN = []
-for g in range(6):
-    n = Image.effect_noise((WD // 2, HT // 2), 40).resize((WD, HT), Image.NEAREST); GRAIN.append(Image.merge('RGBA', (n, n, n, Image.new('L', (WD, HT), 12))))
 def frame(t):
     C, i, sh, act = card_at(t); u = t - sh['t']
     if not act and i + 1 < len(SHOTS):
@@ -175,7 +154,6 @@ def frame(t):
     F = C.convert('RGBA')
     if not act and u < 0.07 and sh['tr'] not in ('none', 'cut'): F.alpha_composite(Image.new('RGBA', (CW, CH), (255, 255, 255, int(150 * (1 - u / 0.07)))))
     subs(F, t)
-    F.alpha_composite(GRAIN[int(t * FPS) % 6])
     out = F.convert('RGB')
     if not act and u < 0.1 and sh['tr'] in ('shake', 'glitch', 'zoom'): out = rgbsplit(out, 10 * (1 - u / 0.1))
     return out
