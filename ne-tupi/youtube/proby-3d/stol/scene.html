@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Не тупи — один стол, два вечера</title>
+<style>body{margin:0;overflow:hidden;background:#f7ecd8}canvas{display:block}</style>
+<script type="module">
+import * as T from './three.module.js';
+
+const scene = new T.Scene();
+const renderer = new T.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(1280,720);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+document.body.append(renderer.domElement);
+const camera = new T.PerspectiveCamera(34,1280/720,.1,40);
+
+const mat = (color, options={}) => new T.MeshStandardMaterial({color,roughness:.74,...options});
+const box = (parent, material, w,h,d,x,y,z, cast=true) => add(parent,new T.BoxGeometry(w,h,d),material,x,y,z,cast);
+const disk = (parent, material, r,h,x,y,z) => add(parent,new T.CylinderGeometry(r,r,h,48),material,x,y,z);
+function add(parent, geometry, material, x,y,z, cast=true) {
+  const mesh = new T.Mesh(geometry,material);
+  mesh.position.set(x,y,z);
+  mesh.castShadow=cast;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+function group(parent, x=0,y=0,z=0) {
+  const item = new T.Group();
+  item.position.set(x,y,z);
+  parent.add(item);
+  return item;
+}
+const ink=mat('#242127');
+const wood=mat('#a9673b');
+const woodEdge=mat('#875234');
+const brown=mat('#cb9968');
+const wall=mat('#e9d8ba');
+const cream=mat('#fff6dd');
+const warm=mat('#ffd343');
+const carton=mat('#dca873');
+const crust=mat('#ae4f28');
+const cheese=mat('#fbac33');
+const pepperoni=mat('#a72521');
+const steel=mat('#a7a7a4',{metalness:.35});
+
+scene.background=new T.Color('#f8eddc');
+scene.add(new T.HemisphereLight('#eff8ff','#a96e53',1.6));
+const key=new T.DirectionalLight('#e0eeff',2.5);
+key.position.set(-3,7,3);
+key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.3,far:16});
+key.shadow.normalBias=.023;
+scene.add(key);
+const lamp=new T.PointLight('#ffb259',15,9,2);
+lamp.position.set(.5,3.1,1.2);
+scene.add(lamp);
+
+box(scene,wall,16,.12,12,0,-.08,0,false);
+box(scene,wall,13,5,.14,0,2.5,-3.4,false);
+const floorLine=mat('#c6aa88');
+for(let i=-8;i<=8;i++) box(scene,floorLine,.014,.005,8,i*.7,-.014,-.5,false);
+box(scene,ink,1.78,1.47,.05,-2.84,2.22,-3.31,false);
+box(scene,mat('#9ab9d0',{emissive:'#93a9bc',emissiveIntensity:.18}),1.65,1.34,.04,-2.84,2.22,-3.27,false);
+box(scene,ink,.045,1.36,.063,-2.84,2.22,-3.24,false);
+box(scene,ink,1.65,.045,.063,-2.84,2.22,-3.24,false);
+
+const table=group(scene);
+box(table,woodEdge,3.25,.17,1.88,0,1.25,0);
+box(table,wood,3.28,.055,1.91,0,1.35,0);
+for(const x of [-1.39,1.39]) for(const z of [-.70,.70]) box(table,woodEdge,.16,1.18,.16,x,.59,z);
+for(let i=0;i<4;i++) {
+  box(table,brown,3.22,.003,.006,0,1.379,-.68+i*.46,false);
+}
+function chair(x,z,turn) {
+  const seat=group(scene,x,0,z);
+  seat.rotation.y=turn;
+  box(seat,wood,.85,.11,.78,0,.67,0);
+  box(seat,wood,.82,.34,.11,0,1.32,.34);
+  for(const dx of [-.34,.34]) {
+    box(seat,woodEdge,.085,.65,.09,dx,.33,-.32);
+    box(seat,woodEdge,.085,1.43,.09,dx,.72,.34);
+  }
+  return seat;
+}
+const front=chair(-.72,1.65,-.12);
+chair(.60,-1.52,Math.PI-.08);
+
+const laptop=group(table,-.47,1.38,-.22);
+laptop.rotation.y=.19;
+box(laptop,ink,1.05,.045,.72,0,.03,.18);
+const keyboard=mat('#56535a');
+for(let r=0;r<4;r++) for(let c=0;c<8;c++) {
+  box(laptop,keyboard,.078,.012,.053,-.36+c*.101,.058,.02+r*.078,false);
+}
+const lid=group(laptop,0,.05,-.16);
+box(lid,ink,1.05,.69,.046,0,.345,0);
+const screen=mat('#6c98b4',{emissive:'#6a8da4',emissiveIntensity:.5});
+box(lid,screen,.95,.58,.012,0,.366,.026,false);
+for(let i=0;i<4;i++) box(lid,cream,.4-i*.037,.019,.012,-.17,.235+i*.08,.035,false);
+
+const clutter=group(table,.73,1.383,.12);
+const print=mat('#9e8a7b');
+for(let j=0;j<3;j++) {
+  const receipt=group(clutter,j*.12,.016+j*.008,(j%2)*.13-.16);
+  receipt.rotation.y=j*.24-.19;
+  box(receipt,cream,.21,.009,.46,0,0,0);
+  for(let i=0;i<6;i++) box(receipt,print,.12,.002,.012,0,.006,-.15+i*.044,false);
+}
+const driver=group(clutter,.3,.045,.3);
+driver.rotation.y=-.78;
+box(driver,pepperoni,.11,.08,.29,0,0,.06);
+box(driver,steel,.028,.027,.24,0,0,-.21);
+
+const meal=group(table,.04,1.42,.08);
+box(meal,carton,1.38,.08,1.15,0,-.018,0);
+const pizzaLid=group(meal,0,.032,-.56);
+box(pizzaLid,carton,1.39,.54,.05,0,.27,0);
+box(pizzaLid,cream,1.19,.38,.008,0,.27,.026,false);
+disk(meal,crust,.47,.071,0,.058,0);
+disk(meal,cheese,.425,.023,0,.104,0);
+for(const [x,z] of [[-.15,.21],[.18,.21],[.22,-.09],[.08,-.29],[-.27,-.08],[-.10,.01]]) {
+  disk(meal,pepperoni,.059,.011,x,.119,z);
+}
+const plate=group(table,.99,1.385,-.19);
+disk(plate,cream,.238,.051,0,.019,0);
+disk(plate,carton,.165,.052,0,.02,0);
+
+function progress(t,a,b) {
+  const v=T.MathUtils.clamp((t-a)/(b-a),0,1);
+  return v*v*(3-2*v);
+}
+window.renderAt=(t) => {
+  const close=progress(t,.72,1.48);
+  const reveal=progress(t,1.6,2.42);
+  const drift=progress(t,0,4.4);
+  const dinner=t>=1.64;
+  const swing=-.63+drift*1.08;
+  const radius=6.02-drift*.39;
+  camera.position.set(Math.sin(swing)*radius,3.5-drift*.48,Math.cos(swing)*radius);
+  camera.lookAt(0,.97,0);
+  lid.rotation.x=-(.15+close*1.41);
+  screen.emissiveIntensity=.5*(1-close);
+  laptop.visible=!dinner;
+  clutter.visible=!dinner;
+  meal.visible=plate.visible=dinner;
+  meal.position.y=1.42+.32*(1-reveal)**2;
+  pizzaLid.rotation.x=.69-reveal*.50;
+  front.position.z=1.65+progress(t,1.98,3.15)*.68;
+  front.rotation.y=-.12-progress(t,1.98,3.15)*.22;
+  lamp.intensity=.6+reveal*21;
+  key.intensity=2.5-reveal*.74;
+  key.color.set(dinner?'#ffe0a7':'#e0eeff');
+  renderer.render(scene,camera);
+};
+window.renderAt(0);
+</script>
+</html>
