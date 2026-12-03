@@ -47,17 +47,15 @@ words = [(m.group().upper().strip("«»"), start[m.start()], end[m.end()-1])
 groups = []
 group = []
 for word in words:
-    if group and (len(group)==3 or word[1]-group[-1][2]>.20 or
-                  bisect_right(cuts,word[1])!=bisect_right(cuts,group[-1][1])):
-        groups.append(group)
-        group=[]
     group.append(word)
-    if word[0].endswith((".", "!", "?")):
+    line = " ".join(item[0] for item in group)
+    if (word[0][-1] in ".!?…:»" or (word[0].endswith(",") and len(line)>7)
+            or len(group)==3 or len(line)>13):
         groups.append(group)
         group=[]
 if group:
     groups.append(group)
-caption_times = [group[0][1] for group in groups]
+caption_times = [group[0][1]-.04 for group in groups]
 
 
 @lru_cache(maxsize=150)
@@ -192,23 +190,50 @@ def action_cut(im, idx, t):
     return previous
 
 
+SUB_Y = 1432
+SUB_GAP = 40
+SUB_MAX_WIDTH = 800
+
+
 @lru_cache(maxsize=470)
-def subtitle(i, active):
-    items=groups[i]
-    size=54
-    while sum(font(size).getlength(w[0])+20 for w in items)>762:
-        size-=2
-    widths=[round(font(size).getlength(w[0])) for w in items]
-    im=Image.new("RGBA",(sum(widths)+20*len(widths)+24,90))
-    d=ImageDraw.Draw(im)
-    left=22
-    for j,(word,*_) in enumerate(items):
-        active_word=j==active
-        d.text((left+widths[j]/2,43),word,font=font(size),anchor="mm",
-               fill=GOLD if active_word else INK,stroke_width=2 if active_word else 1,
-               stroke_fill=INK if active_word else WHITE)
-        left+=widths[j]+20
+def subtitle_word(word, active):
+    face=font(88)
+    width=int(face.getlength(word))+20
+    im=Image.new("RGBA",(width,150))
+    ImageDraw.Draw(im).text((10,8),word,font=face,fill=INK,stroke_width=8,
+                            stroke_fill=GOLD if active else "#ffffff")
     return im
+
+
+def subtitles(im,t):
+    i=bisect_right(caption_times,t)-1
+    if i<0 or t>=groups[-1][-1][2]+.6:
+        return
+    group=groups[i]
+    active=bisect_right([word[1]-.03 for word in group],t)-1
+    layers=[subtitle_word(word,j==active) for j,(word,*_) in enumerate(group)]
+    width=sum(layer.width for layer in layers)+SUB_GAP*(len(layers)-1)
+    scale=min(1,SUB_MAX_WIDTH/width)
+    x=CX-width*scale/2
+    k=min(1,max(0,(t-caption_times[i])/.14))-1
+    overshoot=1+2.70158*k**3+1.70158*k**2
+    y=SUB_Y+(1-overshoot)*30
+    placements=[]
+    for j,layer in enumerate(layers):
+        cx=x+layer.width*scale/2
+        pop=1+.14*(1-ease((t-group[j][1])/.12)) if j==active else 1
+        size=scale*pop
+        if j==active:
+            rx=layer.width*size/2+12
+            ry=66*size
+            rect(ImageDraw.Draw(im),(cx-rx,y-ry,cx+rx,y+ry),GOLD,16,width=5)
+        placements.append((layer,cx,size))
+        x+=(layer.width+SUB_GAP)*scale
+    for layer,cx,size in placements:
+        if size!=1:
+            layer=layer.resize((max(1,int(layer.width*size)),max(1,int(layer.height*size))),
+                               Image.Resampling.BILINEAR)
+        im.paste(layer,(int(cx-layer.width/2),int(y-layer.height/2)),layer)
 
 
 def frame(t):
@@ -217,11 +242,7 @@ def frame(t):
     u=t-at
     im=action_cut(composition(idx,t),idx,t)
     tile(im,heading,CX,370-37*(1-ease(u/.22)),824,89)
-    i=bisect_right(caption_times,t)-1
-    if i>=0 and t <= groups[i][-1][2]+.16:
-        near=bisect_right([w[1] for w in groups[i]],t)-1
-        p=subtitle(i,near)
-        im.paste(p,(CX-p.width//2,1364),p)
+    subtitles(im,t)
     return im
 
 
