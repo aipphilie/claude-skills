@@ -12,12 +12,15 @@ import subprocess
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
+import props
+
 HERE = Path(__file__).resolve().parent
 WORK = Path(os.environ["NETUPI_WORK"])
 ROOT = HERE.parents[1]
 FONT = ROOT / "render/avtokredit/kod/fonts/Oswald-Bold.ttf"
 POSES = Path(os.environ["NETUPI_POSES"])
 W, H, FPS = 1080, 1920, 30
+CX = W // 2
 PAPER, WHITE, INK = "#f8f5ed", "#fffdf8", "#19191c"
 GOLD, GREEN, RED, BLUE = "#ffd60a", "#a9c49b", "#d35543", "#b3d8e1"
 data = json.loads((WORK / "align2.json").read_text())
@@ -41,7 +44,19 @@ for row in (HERE / "plany.txt").read_text().splitlines():
 cuts = [s[0] for s in shots]
 words = [(m.group().upper().strip("«»"), start[m.start()], end[m.end()-1])
          for m in re.finditer(r"\S+", spoken) if any(c.isalnum() for c in m.group())]
-groups = [words[i:i+3] for i in range(0, len(words), 3)]
+groups = []
+group = []
+for word in words:
+    if group and (len(group)==3 or word[1]-group[-1][2]>.20 or
+                  bisect_right(cuts,word[1])!=bisect_right(cuts,group[-1][1])):
+        groups.append(group)
+        group=[]
+    group.append(word)
+    if word[0].endswith((".", "!", "?")):
+        groups.append(group)
+        group=[]
+if group:
+    groups.append(group)
 caption_times = [group[0][1] for group in groups]
 
 
@@ -95,110 +110,86 @@ def hero(im, pose, x, foot, h, u):
     im.paste(p, (round(x-p.width/2), round(foot-h)), p)
 
 
-def banknote(d, x, y, value="1 000", green=True):
-    rect(d, (x-167,y-78,x+167,y+78), GREEN if green else GOLD, 15)
-    rect(d, (x-152,y-63,x+152,y+63), None, 12, INK, 3)
-    d.ellipse((x-48,y-48,x+48,y+48), outline=INK, width=4)
-    text(d, value, x, y, 64, max_width=264)
-
-
-def calendar(d, x, y, weeks=False):
-    rect(d,(x-355,y-246,x+355,y+258),WHITE,24,width=8)
-    rect(d,(x-333,y-225,x+333,y-130),GOLD,15,None)
-    text(d,"ПРОДУКТЫ" if weeks else "ГРАФИК ПЛАТЕЖЕЙ",x,y-180,52)
-    names=("1 НЕД.","2 НЕД.","3 НЕД.","4 НЕД.") if weeks else ("ПН","ВТ","СР","ЧТ","ПТ","СБ")
-    for idx, label in enumerate(names):
-        cols = 2 if weeks else 3
-        dx=x-302+(idx%cols)*(614/cols)
-        dy=y-96+(idx//cols)*137
-        rect(d,(dx,dy,dx+614/cols-14,dy+116),GREEN if weeks else BLUE,13,None)
-        text(d,label,dx+(614/cols-14)/2,dy+54,48)
-
-
-def paper(d,x,y,rows,u,base=WHITE):
-    rect(d,(x-323,y-310,x+323,y+301),base,22,width=7)
-    for i,(label,color) in enumerate(rows):
-        dy=y-209+i*141+103*(1-ease((u-i*.068)/.25))
-        rect(d,(x-291,dy-46,x+291,dy+49),color,11,None)
-        text(d,label,x,dy,53,max_width=550)
-
-
-@lru_cache(maxsize=12)
-def supermarket(number):
+@lru_cache(maxsize=90)
+def supermarket(number, close=False):
     with Image.open(WORK / f"kassa-{number:03}.jpg") as frame:
+        if close:
+            return frame.crop((650,160,1190,600)).resize((880,717),Image.Resampling.LANCZOS)
         shift=round(130*ease((number-57)/43))
         return frame.crop((205+shift,0,1085+shift,720))
 
 
-def stage(im,idx,mode,u,t):
+@lru_cache(maxsize=4)
+def background(theme):
+    shades={
+        "paper": (PAPER,"#eeeadf"),
+        "warm": ("#f8f2e4","#ede2cb"),
+        "cool": ("#f3f5ef","#e7ede2"),
+        "red": ("#fbefe5","#f0dfd2"),
+    }
+    base,grid=shades[theme]
+    im=Image.new("RGB",(W,H),base)
     d=ImageDraw.Draw(im)
-    j=ease(u/.33)
-    c=505
-    if mode=="kassa":
-        first=cuts[1]
-        seconds=(t-first)*.96 if idx<4 else 3.9+u*.44
-        img=supermarket(min(108,max(1,round(seconds*24)+1)))
-        if idx<4:
-            im.paste(img,(64,545))
-            d.rectangle((64,545,943,1264),outline=INK,width=6)
+    for y in range(520,1275,48):
+        for x in range(156,925,48):
+            d.ellipse((x,y,x+2,y+2),fill=grid)
+    return im
+
+
+def composition(idx, t):
+    at,mode,_=shots[idx]
+    u=t-at
+    theme="red" if mode=="deficit" else "cool" if mode in ("surplus","paid","transfer") else (
+        "warm" if mode in ("hook","card_lock","kassa","scanner","tap","loop") else "paper")
+    im=background(theme).copy()
+    d=ImageDraw.Draw(im)
+    if mode in ("kassa","scanner","tap"):
+        if mode=="kassa":
+            n=min(83,1+round(u*26))
+        elif mode=="scanner":
+            n=min(93,56+round(u*31))
         else:
-            im.paste(img,(64,545))
-            d.rectangle((64,545,943,1264),outline=INK,width=6)
-            tile(im,"ЕДА ИЗ БУДУЩЕЙ ЗАРПЛАТЫ",c,1211,770,68)
+            n=min(108,89+round(u*27))
+        pic=supermarket(n,mode=="tap")
+        x=CX-pic.width//2
+        y=895-pic.height//2
+        props.box(d,(x,y,x+pic.width,y+pic.height),"#dfd2bd",21,width=7)
+        im.paste(pic,(x,y))
+        d.rectangle((x,y,x+pic.width-1,y+pic.height-1),outline=INK,width=5)
+        if mode=="tap" and .13<u<.57:
+            for k in range(3):
+                r=22+(u-.13)*98+21*k
+                d.arc((784-r,837-r,784+r,837+r),200,328,fill=GOLD,width=5)
     elif mode in ("hero","stop","end"):
         hero(im,"stop" if mode=="stop" else "walkR" if mode=="end" else "point",
-             c+(u*145 if mode=="end" else 0),1300,600,u)
-        if mode=="hero":
-            banknote(d,265,1140,"−",False)
-    elif mode in ("sheet","rate","paid","rank","mark","next"):
-        rows=[("КРЕДИТКА   32%",GOLD),("КРЕДИТ   19%",BLUE),("РАССРОЧКА   0%",GREEN)]
-        if mode=="sheet":
-            rows=[("КРЕДИТКА",GOLD),("КРЕДИТ",BLUE),("РАССРОЧКА",GREEN)]
-        if mode=="paid":
-            rows=[("КРЕДИТКА  ·  ПЛАТЁЖ",GREEN),("КРЕДИТ  ·  ПЛАТЁЖ",GREEN),("РАССРОЧКА  ·  ПЛАТЁЖ",GREEN)]
-        if mode in ("mark","next"):
-            rows=[("КРЕДИТКА ЗАКРЫТА",GREEN),("КРЕДИТ   19%",GOLD if mode=="next" else BLUE),("РАССРОЧКА   0%",BLUE)]
-        paper(d,c,933,rows,u)
-    elif mode in ("salary","expenses","compare","deficit","surplus","result"):
-        values={
-            "salary": [("ЗАРПЛАТА   80 000",GREEN)],
-            "expenses": [("ЖИЛЬЁ",BLUE),("ПРОДУКТЫ",GOLD),("ДОРОГА",GREEN)],
-            "compare": [("ДОХОД   80 000",GREEN),("РАСХОДЫ   −51 000",BLUE),("ОСТАЛОСЬ   29 000",GOLD)],
-            "deficit": [("ОСТАТОК   29 000",BLUE),("ПЛАТЕЖИ   −36 000",RED),("НЕ ХВАТАЕТ   7 000",GOLD)],
-            "surplus": [("ОСТАТОК   29 000",BLUE),("ПЛАТЕЖИ   −21 000",GREEN),("ОСТАЛОСЬ   8 000",GOLD)],
-            "result": [("ДОХОД",GREEN),("− БАЗОВЫЕ РАСХОДЫ",BLUE),("− ПЛАТЕЖИ ПО ДОЛГАМ",GOLD)]
-        }
-        paper(d,c,936,values[mode],u)
-        if mode=="salary":
-            for k in range(3):
-                banknote(d,c+(k-1)*121,1010+k*58-j*13)
-    elif mode in ("call","receipt","pen"):
-        if mode=="call":
-            hero(im,"call",c-79,1280,590,u)
-            for k in range(3):
-                r=35+k*36+(u*80)%34
-                d.arc((c+80-r,787-r,c+80+r,787+r),-57,58,fill=RED,width=8)
-        elif mode=="receipt":
-            paper(d,c,945,[("ПЛАТЁЖ В МЕСЯЦ",BLUE),("СРОК",GREEN),("СУММА ВСЕХ ВЫПЛАТ",GOLD)],u)
-        else:
-            paper(d,c,939,[("ПОСЛЕ ВСЕХ ПЛАТЕЖЕЙ",BLUE),("ОСТАЁТСЯ:",GOLD),("_____________",WHITE)],u)
-            p=220+ease(u/.6)*423
-            d.line((p,1113,p+165,963),fill=INK,width=30)
-            d.line((p+85,1036,p+166,963),fill=GOLD,width=36)
-    elif mode in ("calendar","weeks"):
-        calendar(d,c,945-45*(1-j),mode=="weeks")
-    elif mode in ("split","arrow","cash"):
-        if mode=="split":
-            paper(d,c,937,[("ОСТАТОК   8 000",BLUE),("ЗАПАС   3 000",GREEN),("ДОСРОЧНО   5 000",GOLD)],u)
-        elif mode=="arrow":
-            banknote(d,210+420*j,984,"5 000")
-            d.line((319,808,697,808),fill=RED,width=19)
-            d.polygon(((699,771),(754,809),(699,846)),fill=RED)
-        else:
-            for k in range(4):
-                banknote(d,322+(k%2)*360,816+(k//2)*207+43*(1-ease((u-k*.09)/.30)),str(k+1))
-    else:
-        raise ValueError(mode)
+             CX+(u*142 if mode=="end" else 0),1292,659,u)
+        if mode=="stop" and u<.56:
+            for side in (-1,1):
+                for k in range(3):
+                    x=CX+side*(237+64*ease(u/.48))
+                    yy=763+k*83
+                    props.lines(d,[(x,yy),(x+side*35,yy-13)],GOLD,12)
+    elif not props.render(im,mode,u,text):
+        raise ValueError(f"Неизвестный план: {mode}")
+    if mode in ("hook","tap","bank","rate","deficit","transfer","rank","number") and u<.31:
+        z=.098*(1-ease(u/.31))
+        im=im.resize((W,H),Image.Resampling.BILINEAR,(CX*z,910*z,W-CX*z,H-(H-910)*z))
+    return im
+
+
+def action_cut(im, idx, t):
+    at,mode,_=shots[idx]
+    u=t-at
+    if mode not in ("stop","transfer","weeks") or not 0 <= u < .16:
+        return im
+    previous=composition(idx-1,at-1/FPS)
+    edge=round((W+170)*ease(u/.16))-90
+    mask=Image.new("L",(W,H))
+    d=ImageDraw.Draw(mask)
+    d.polygon([(0,0),(edge+90,0),(edge-90,H),(0,H)],fill=255)
+    previous.paste(im,(0,0),mask)
+    ImageDraw.Draw(previous).line((edge+90,0,edge-90,H),fill=GOLD,width=15)
+    return previous
 
 
 @lru_cache(maxsize=470)
@@ -208,29 +199,29 @@ def subtitle(i, active):
     while sum(font(size).getlength(w[0])+20 for w in items)>762:
         size-=2
     widths=[round(font(size).getlength(w[0])) for w in items]
-    im=Image.new("RGB",(sum(widths)+20*len(widths)+24,90),INK)
+    im=Image.new("RGBA",(sum(widths)+20*len(widths)+24,90))
     d=ImageDraw.Draw(im)
     left=22
     for j,(word,*_) in enumerate(items):
-        if j==active:
-            rect(d,(left-6,9,left+widths[j]+6,80),GOLD,9,None)
-        text(d,word,left+widths[j]/2,43,size,INK if j==active else WHITE)
+        active_word=j==active
+        d.text((left+widths[j]/2,43),word,font=font(size),anchor="mm",
+               fill=GOLD if active_word else INK,stroke_width=2 if active_word else 1,
+               stroke_fill=INK if active_word else WHITE)
         left+=widths[j]+20
     return im
 
 
 def frame(t):
     idx=bisect_right(cuts,t)-1
-    at,mode,heading=shots[idx]
+    at,_,heading=shots[idx]
     u=t-at
-    im=Image.new("RGB",(W,H),PAPER)
-    stage(im,idx,mode,u,t)
-    tile(im,heading,505,370-37*(1-ease(u/.22)),824,89)
+    im=action_cut(composition(idx,t),idx,t)
+    tile(im,heading,CX,370-37*(1-ease(u/.22)),824,89)
     i=bisect_right(caption_times,t)-1
     if i>=0 and t <= groups[i][-1][2]+.16:
         near=bisect_right([w[1] for w in groups[i]],t)-1
         p=subtitle(i,near)
-        im.paste(p,(505-p.width//2,1364))
+        im.paste(p,(CX-p.width//2,1364),p)
     return im
 
 
@@ -253,10 +244,14 @@ def audio(path):
     arr=np.zeros(round(FRAMES/FPS*44100),dtype=np.float32)
     vo=decode(WORK/"voice.mp3")
     arr[:min(len(vo),len(arr))]=vo[:len(arr)]*.91
-    fx={"kassa":("09-kassa.mp3",.094),"stop":("05-klik.mp3",.14),"deficit":("26-bum.mp3",.09),
-        "surplus":("04-pop.mp3",.1),"rank":("03-perehod-swipe.mp3",.09),
-        "mark":("07-pravilno.mp3",.085),"weeks":("04-pop.mp3",.079),"pen":("05-klik.mp3",.09),
-        "end":("19-udar-final.mp3",.095)}
+    fx={"hook":("01-vzhuh-korotkiy.mp3",.062),"kassa":("11-uvedomlenie.mp3",.089),
+        "bank":("10-monetki.mp3",.10),"tap":("09-kassa.mp3",.094),
+        "stop":("05-klik.mp3",.14),"rate":("28-tsik-bystro-a.mp3",.07),
+        "deficit":("26-bum.mp3",.09),"shift":("03-perehod-swipe.mp3",.076),
+        "surplus":("04-pop.mp3",.1),"transfer":("07-pravilno.mp3",.086),
+        "rank":("03-perehod-swipe.mp3",.09),"mark":("20-pechat.mp3",.087),
+        "weeks":("04-pop.mp3",.079),"envelopes":("13-klaviatura.mp3",.058),
+        "pen":("05-klik.mp3",.09),"end":("19-udar-final.mp3",.095)}
     for at,mode,_ in shots:
         if mode not in fx:
             continue
@@ -282,9 +277,10 @@ if __name__=="__main__":
     if args.count:
         print(FRAMES)
     if args.preview:
-        sheet=Image.new("RGB",(854,960),INK)
+        sheet=Image.new("RGB",(854,240*math.ceil(len(cuts)/7)),INK)
         for i,at in enumerate(cuts):
-            shot=frame(at+.28)
+            end_of_shot=cuts[i+1] if i+1<len(cuts) else FRAMES/FPS
+            shot=frame(min(at+.36,(at+end_of_shot)/2))
             shot.thumbnail((122,240))
             sheet.paste(shot,(i%7*122,i//7*240))
         sheet.save(args.preview)
@@ -293,11 +289,11 @@ if __name__=="__main__":
         for tag,title,sub,shot in (("a","ОПЯТЬ В ДОЛГ?","КАК ВЫЙТИ ИЗ КРУГА",102),
                                   ("b","ЗАРПЛАТА УШЛА","КАК ВЫЛЕЗТИ ИЗ ДОЛГОВ",70)):
             im=Image.new("RGB",(W,H),PAPER)
-            im.paste(supermarket(shot),(64,570))
+            im.paste(supermarket(shot),(CX-440,570))
             d=ImageDraw.Draw(im)
-            d.rectangle((64,570,943,1289),outline=INK,width=7)
-            tile(im,title,505,365,820,122)
-            tile(im,sub,505,1393,785,58,WHITE)
+            d.rectangle((CX-440,570,CX+439,1289),outline=INK,width=7)
+            tile(im,title,CX,365,820,122)
+            tile(im,sub,CX,1393,785,58,WHITE)
             im.save(args.covers/f"ne-tupi-dolgi-oblozhka-{tag}.jpg",quality=95,subsampling=0)
     if args.audio:
         audio(args.audio)
