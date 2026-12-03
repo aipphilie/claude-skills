@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Касса</title>
+<style>body{margin:0}canvas{display:block}</style>
+<script type="module">
+import * as T from './three.module.js';
+const scene=new T.Scene();
+scene.background=new T.Color('#f4ecdc');
+const cam=new T.PerspectiveCamera(35,1280/720,.1,30);
+const gl=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+gl.setSize(1280,720);
+gl.shadowMap.enabled=true;
+gl.shadowMap.type=T.PCFSoftShadowMap;
+document.body.append(gl.domElement);
+const mat=color=>new T.MeshStandardMaterial({color,roughness:.72});
+const black=mat('#272526'), graphite=mat('#504c4e'), gold=mat('#ffd60a');
+const sky=mat('#a3ced8'), floor=mat('#dfd4bd'), red=mat('#ba413b');
+const paper=mat('#fff8e4'), green=mat('#8aab79');
+function item(parent,g,m,x,y,z){
+  const mesh=new T.Mesh(g,m);
+  mesh.position.set(x,y,z);
+  mesh.castShadow=mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+const block=(parent,m,w,h,d,x,y,z)=>item(parent,new T.BoxGeometry(w,h,d),m,x,y,z);
+const round=(parent,m,r,h,x,y,z)=>item(parent,new T.CylinderGeometry(r,r,h,40),m,x,y,z);
+function group(x,y,z){
+  const g=new T.Group();
+  scene.add(g);
+  g.position.set(x,y,z);
+  return g;
+}
+scene.add(new T.HemisphereLight('#fff9ec','#c3ae99',2));
+const key=new T.DirectionalLight('#fff4dd',2.4);
+key.position.set(1,7,5);
+key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);
+key.shadow.normalBias=.018;
+Object.assign(key.shadow.camera,{left:-5,right:5,bottom:-5,top:5});
+scene.add(key);
+block(scene,floor,30,.1,30,0,-.08,0);
+block(scene,paper,30,6,.2,0,2.7,-3.45);
+block(scene,graphite,5.75,.65,1.4,-.23,.58,0);
+block(scene,black,5.35,.075,1.19,-.25,.94,0);
+for(const z of [-.65,.65]){
+  block(scene,gold,5.7,.085,.12,-.2,1.0,z);
+}
+const belt=Array.from({length:14},(_,i)=>block(scene,graphite,.034,.005,1.14,-2.8+i*.38,.983,0));
+const groceries=group(-2.2,1.0,.07);
+block(groceries,sky,.35,.55,.31,-.42,.275,-.08);
+block(groceries,paper,.3,.085,.29,-.42,.61,-.08);
+block(groceries,paper,.23,.033,.315,-.42,.29,-.08);
+round(groceries,red,.16,.29,-.035,.145,.12);
+round(groceries,paper,.161,.025,-.035,.303,.12);
+item(groceries,new T.SphereGeometry(.18,22,18),gold,.4,.18,-.02).scale.set(1.3,1,.95);
+block(scene,graphite,.83,1.1,.9,2.92,.56,-.1);
+const scanner=block(scene,sky,.76,.045,.36,2.92,1.16,-.02);
+const terminal=group(2.42,1.28,.61);
+terminal.rotation.x=-.24;
+block(terminal,black,.55,.14,.67,0,0,0);
+block(terminal,sky,.4,.018,.23,0,.082,-.15);
+for(let z=0;z<3;z++)for(let x=0;x<3;x++)block(terminal,paper,.065,.012,.06,-.12+x*.12,.079,.03+z*.10);
+const card=group(3.35,1.75,1.25);
+block(card,red,.58,.051,.365,0,0,0);
+block(card,gold,.105,.006,.082,-.135,.03,0);
+block(card,paper,.21,.006,.024,.08,.03,.095);
+const notes=Array.from({length:5},(_,i)=>{
+  const note=group(-2.4,1.03,i*.003);
+  block(note,green,.48,.04,.32,0,0,0);
+  block(note,paper,.11,.041,.32,0,0,0);
+  return note;
+});
+const ease=(t,a,b)=>{
+  const v=T.MathUtils.clamp((t-a)/(b-a),0,1);
+  return v*v*(3-2*v);
+};
+window.renderAt=t=>{
+  const pay=ease(t,2.58,3.8);
+  const orbit=ease(t,0,4.4);
+  cam.position.set(-1.25+3.1*orbit,3.9-.48*orbit,5.5-.63*orbit);
+  cam.lookAt(.1+.78*orbit,.78,0);
+  groceries.position.x=-2.2+3.92*ease(t,.40,2.6);
+  for(let i=0;i<belt.length;i++)belt[i].position.x=-2.82+((i*.38+t*1.05)%5.1);
+  for(let i=0;i<notes.length;i++) {
+    const clock=ease(t,.06+i*.14,1.15+i*.13);
+    notes[i].position.set(-2.35+clock*2.35,1.03+.048*i,-.37-clock*.9);
+    notes[i].visible=clock<.998;
+  }
+  card.position.set(3.40-pay*.94,1.79-pay*.38,1.38-pay*.65);
+  card.rotation.set(.16-pay*.22, -.46+pay*.7,.135-pay*.12);
+  scanner.material=pay>.97?gold:sky;
+  gl.render(scene,cam);
+};
+window.renderAt(0);
+</script>
