@@ -1,4 +1,5 @@
 """One shared picture edit after 00:07, four independent openings."""
+import argparse
 import bisect,json,math,os,subprocess as sp,wave
 from functools import lru_cache
 from pathlib import Path
@@ -11,7 +12,7 @@ poses=Path(os.environ['CARD_POSES'])
 checkout=Path(os.environ['CARD_CHECKOUT'])
 B=[0,3,7,10,14,20,28,35,42,47,54,60]
 words=[json.loads((W/f'{i}.json').read_text()) for i in range(14)]
-lime,red,gold,white,black,blue='#b8ff46','#ff6b5b','#ffd60a','#fff5dc','#101c22','#76dbdc'
+lime,red,gold,white,black='#e7efdf','#ff8a7a','#ffd60a','#ffffff','#19191c'
 @lru_cache(maxsize=180)
 def font(n):
     return ImageFont.truetype(str(R/'render/avtokredit/kod/fonts/Oswald-Bold.ttf'),n)
@@ -25,13 +26,15 @@ def text(d,s,x,y,n=70,c=white,w=845):
 def strip(d,s,y,bg=lime,n=75):
     d.rounded_rectangle((94,y-61,986,y+65),20,fill=bg)
     text(d,s,540,y,n,black,823)
-@lru_cache(maxsize=8)
-def base(color):
-    im=Image.new('RGB',(1080,1920),black);d=ImageDraw.Draw(im)
-    for x in range(-860,1500,120):d.line((x,0,x+750,490),fill='#26333b',width=4)
-    for x in range(-300,1400,62):d.line((x,1700,x-160,1920),fill='#26333b',width=5)
-    d.rounded_rectangle((61,442,1019,1325),36,fill=color)
+@lru_cache(maxsize=1)
+def base():
+    im=Image.new('RGB',(1080,1920),white)
+    d=ImageDraw.Draw(im)
+    for y in range(500,1290,48):
+        for x in range(132,972,48):
+            d.ellipse((x,y,x+2,y+2),fill='#e8e5de')
     return im
+
 @lru_cache(maxsize=80)
 def actor(p,n,h):
     files=sorted((poses/p).glob('*.png'))
@@ -56,7 +59,12 @@ def card(im,x,y,size):
 @lru_cache(maxsize=30)
 def shop(n):
     with Image.open(checkout/f'kassa-{n:03}.jpg') as a:
-        return a.crop((110,0,1180,720)).resize((920,620),Image.Resampling.LANCZOS)
+        scene = a.crop((110,0,1180,720)).resize((920,620),Image.Resampling.LANCZOS)
+    # Match the cream studio backdrop of the reused checkout to the white set.
+    rgb = np.asarray(scene, dtype=np.float32)
+    distance = np.max(np.abs(rgb - (248,229,191)), axis=2)
+    white_mix = np.clip((22-distance)/15, 0, 1)[...,None]
+    return Image.fromarray(np.rint(rgb+(255-rgb)*white_mix).astype(np.uint8))
 def elapsed(i,word):
     return next(v[1] for v in words[i] if v[0].lower().strip('.,?!')==word)
 def frame(t,variant=0,cover=False):
@@ -64,11 +72,10 @@ def frame(t,variant=0,cover=False):
     j=variant if variant and t<7 else i
     u=t-(0 if j>10 else B[i])
     ww=words[j]; wi=max(0,bisect.bisect_right([v[1] for v in ww],u)-1)
-    color=red if 6<=i<=8 else lime
-    im=base('#f2c0ae' if 6<=i<=8 else '#cce5be').copy();d=ImageDraw.Draw(im)
+    im=base().copy();d=ImageDraw.Draw(im)
     header=['РЕКЛАМНАЯ ПАУЗА','РЕКЛАМНАЯ ПАУЗА','СТОП. ЭТО БИЗНЕС','01   /   ПОКУПКА','01   /   ПОКУПКА','02   /   ТАРИФ','03   /   ПРОЦЕНТЫ','03   /   ПРОЦЕНТЫ','ВЫПИСКА','ТРИ ПРАВИЛА','БЕСПЛАТНО?!'][i]
-    text(d,'НЕ ТУПИ   /   ДЕНЬГИ',540,235,38,white)
-    strip(d,header,349,color,73)
+    text(d,'НЕ ТУПИ   /   ДЕНЬГИ',540,255,38,black)
+    strip(d,header,349,red if 6<=i<=8 else gold,73)
     if i<2 or i==10:
         for k in range(44):
             x=70+(k*277+int(24*math.sin(t*2+k)))%920;y=455+(k*47+int(t*115))%840
@@ -136,7 +143,7 @@ def frame(t,variant=0,cover=False):
             if wi<(0,4,10)[k]:continue
             y=647+k*174
             d.rounded_rectangle((154,y-65,926,y+65),22,fill=black)
-            text(d,item,540,y,64,lime)
+            text(d,item,540,y,64,gold)
         msg='ПРОВЕРЬ УСЛОВИЯ СВОЕЙ КАРТЫ'
     # Cut to the prop as it is named. Leave the conditions and math fixed.
     if not cover and i in (0,1,2,3,6,10) and t<59.25:
@@ -145,7 +152,8 @@ def frame(t,variant=0,cover=False):
                i==6 and 2.6<u<4.2 or i==10 and 1.5<u<2.65)
         if close:
             im.paste(im.crop((154,540,926,1120)).resize((920,692),Image.Resampling.BILINEAR),(80,451))
-    strip(d,msg,1235,gold,65)
+    if not cover:
+        strip(d,msg,1235,gold,65)
     if cover:
         strip(d,'КТО ПЛАТИТ ЗА «БЕСПЛАТНО»?',622,gold,70)
     elif u<ww[-1][2]+.12 and t<59.86:
@@ -158,7 +166,7 @@ def frame(t,variant=0,cover=False):
         for k,(w,width) in enumerate(zip(values,widths)):
             active=k+group==wi
             if active:d.rounded_rectangle((x-8,1398-n*.52,x+width+8,1398+n*.68),13,fill=gold)
-            d.text((x+width/2,1400),w,font=font(n),anchor='mm',fill=black if active else white)
+            d.text((x+width/2,1400),w,font=font(n),anchor='mm',fill=black,stroke_width=0 if active else 4,stroke_fill=white)
             x+=width+25
     return im
 def encode(name,start,end,variant=0):
@@ -192,9 +200,13 @@ def audio(name,v):
         f.setparams((1,2,rate,0,'NONE',''));f.writeframes((mix/max(1,np.abs(mix).max())*31900).astype('<i2').tobytes())
 if __name__=='__main__':
     O.mkdir(parents=True,exist_ok=True)
-    frame(.65,cover=True).save(O/'cover.jpg',quality=95)
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--hook-a',action='store_true',help='Render only the selected hook A')
+    args=parser.parse_args()
+    frame(.65,11 if args.hook_a else 0,cover=True).save(O/'cover.jpg',quality=95)
     encode('body',7,60)
-    for name,v in [('master',0),('hook-A',11),('hook-B',12),('hook-C',13)]:
+    versions=[('hook-A',11)] if args.hook_a else [('master',0),('hook-A',11),('hook-B',12),('hook-C',13)]
+    for name,v in versions:
         encode(name,0,7,v);audio(name,v)
         listing=W/'join.txt';listing.write_text(f"file '{name}.mp4'\nfile 'body.mp4'\n")
         sp.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing),'-i',str(W/f'{name}.wav'),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',str(O/f'credit-card-{name}.mp4')],check=True)
