@@ -159,15 +159,15 @@ def frame(t,variant=0,cover=False):
     elif u<ww[-1][2]+.12 and t<59.86:
         group=wi//3*3
         values=[w[0].upper() for w in ww[group:group+3]]
-        n=76
-        while sum(font(n).getlength(w)+25 for w in values)>856:n-=2
+        n=38
+        while sum(font(n).getlength(w)+12.5 for w in values)>428:n-=1
         widths=[font(n).getlength(w) for w in values]
-        x=(1080-sum(widths)-25*(len(values)-1))/2
+        x=(1080-sum(widths)-12.5*(len(values)-1))/2
         for k,(w,width) in enumerate(zip(values,widths)):
             active=k+group==wi
-            if active:d.rounded_rectangle((x-8,1398-n*.52,x+width+8,1398+n*.68),13,fill=gold)
-            d.text((x+width/2,1400),w,font=font(n),anchor='mm',fill=black,stroke_width=0 if active else 4,stroke_fill=white)
-            x+=width+25
+            if active:d.rounded_rectangle((x-4,1399-n*.52,x+width+4,1399+n*.68),7,fill=gold)
+            d.text((x+width/2,1400),w,font=font(n),anchor='mm',fill=black,stroke_width=0 if active else 2,stroke_fill=white)
+            x+=width+12.5
     return im
 def encode(name,start,end,variant=0):
     p=sp.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-threads','4','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',str(W/f'{name}.mp4')],stdin=sp.PIPE)
