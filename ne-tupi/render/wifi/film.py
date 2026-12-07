@@ -1,4 +1,5 @@
 """Render the Wi-Fi reel. Paths to transient media are supplied by the caller."""
+from inserts import cutaway
 import bisect
 import json
 import math
@@ -45,12 +46,12 @@ def cup(d,x,y,z):
     d.arc([p(-62,-87),p(45,-63)],0,255,fill="#e0b981",width=4)
 @lru_cache(maxsize=2)
 def cafe(warm):
-    wall,glass = ("#e5c597","#ffdea4") if warm else ("#9fbbbd","#c1d9d7")
+    wall,glass = ("#ffbf79","#ffda86") if warm else ("#68b9b1","#a9eee0")
     im=Image.new("RGB",(W,H),wall);d=ImageDraw.Draw(im)
     # Large street-facing window, skyline and cast shadows.
     box(d,(65,405,625,1095),glass,3,w=13)
     for x,top in [(75,797),(160,710),(240,830),(354,680),(467,730),(539,655)]:
-        d.rectangle((x,top,x+75,1077),fill="#91aeae")
+        d.rectangle((x,top,x+75,1077),fill="#578a99")
         for wy in range(top+20,1030,52):
             for wx in range(x+12,x+72,24):d.rectangle((wx,wy,wx+11,wy+22),fill=glass)
     for x in (93,305,519):line(d,[(x,411),(x,1086)],ink,10)
@@ -179,12 +180,18 @@ def artwork(i,u,cover=False):
         im.paste(avatar(),(335,651))
         label(d,(540,1108),"NE VPN",91,ink)
         label(d,(540,1202),"МАКЕТ • БЕЗ ЗАПИСИ ЭКРАНА" if m=="brand" else "ССЫЛКА В ШАПКЕ ПРОФИЛЯ",35,ink,565)
+    span=max(.1,s["end"]-s["at"])
+    fraction=min(1,u/span)
+    insert = False if cover else cutaway(im,i,u,fraction,label)
     # Push into the working area while titles and captions stay locked.
     if not cover:
         z = (0.045 if i%2 else 0.09) * min(1,u*2.7)
         if i in (0,5,6,8,11): z+=.115
         cx=540+int(min(35,400*z)*math.sin(1.7*u+i))
         cy=965
+        if i in (0,2,5,6,8,10,14) and .32 < fraction < .69 and not insert:
+            z+=.36
+            cy=961
         region=(int(cx-(540/(1+z))),int(cy-(550/(1+z))),
                 int(cx+(540/(1+z))),int(cy+(550/(1+z))))
         im.paste(im.crop(region).resize((1080,1100),Image.Resampling.BILINEAR),(0,415))
@@ -193,9 +200,22 @@ def artwork(i,u,cover=False):
     label(d,(540,271),"НЕ ТУПИ   /   ЦИФРОВАЯ ЖИЗНЬ",31,cream,815,True)
     label(d,(540,342),"ЦЕНА БЕСПЛАТНОГО WI-FI",63,cream)
     badge(d,493, "КАКАЯ ИЗ НИХ ПОДДЕЛЬНАЯ?" if cover else s["title"])
+    # Each act carries its own accent through the poster and progress bar.
+    accent=("#45dec7" if i<6 else "#ff786b" if i<9 else "#ffca45")
+    d.polygon([(0,0),(630,0),(202,181),(0,181)],fill=accent)
+    for k in range(7):
+        x=745+65*k
+        d.line((x,0,x-163,184),fill="#354753",width=15)
+    d.rectangle((0,1510,1080,H),fill=ink)
+    for k in range(9):
+        x=115*k-60
+        d.arc((x,1652,x+225,1960),181,340,fill="#334551",width=4)
     for j in range(len(shots)):
         x=154+j*48
         d.rounded_rectangle((x,1513,x+36,1521),4,fill=gold if j<=i else "#7c695a")
+    if not cover and i and u<.12:
+        pos=int((u/.12)*1250)
+        d.polygon([(pos-145,565),(pos-87,565),(pos-190,1310),(pos-249,1310)],fill=accent)
     if cover:
         badge(d,1398,"НЕ ПОДКЛЮЧАЙСЯ ВСЛЕПУЮ")
     return im
