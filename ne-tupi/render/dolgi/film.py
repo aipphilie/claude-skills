@@ -306,16 +306,8 @@ if __name__=="__main__":
             sheet.paste(shot,(i%7*122,i//7*240))
         sheet.save(args.preview)
     if args.covers:
-        args.covers.mkdir(parents=True,exist_ok=True)
-        for tag,title,sub,shot in (("a","ОПЯТЬ В ДОЛГ?","КАК ВЫЙТИ ИЗ КРУГА",102),
-                                  ("b","ЗАРПЛАТА УШЛА","КАК ВЫЛЕЗТИ ИЗ ДОЛГОВ",70)):
-            im=Image.new("RGB",(W,H),PAPER)
-            im.paste(supermarket(shot),(CX-440,570))
-            d=ImageDraw.Draw(im)
-            d.rectangle((CX-440,570,CX+439,1289),outline=INK,width=7)
-            tile(im,title,CX,365,820,122)
-            tile(im,sub,CX,1393,785,58,WHITE)
-            im.save(args.covers/f"ne-tupi-dolgi-oblozhka-{tag}.jpg",quality=95,subsampling=0)
+        from covers import save_covers
+        save_covers(args.covers, POSES)
     if args.audio:
         audio(args.audio)
     if args.video:
