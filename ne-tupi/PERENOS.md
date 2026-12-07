@@ -72,6 +72,7 @@
 | Другие персонажи (сварщик, девушка, отец, богач, официант и т.д.) | параметры в `render/<ролик>/kod/3d/index.html` соответствующего ролика (см. раздел 4) |
 | Звуки (43 SFX) | `ne-tupi/zvuki/`, каталог `zvuki/README.md` |
 | Конвейер рилса (базовый) | `ne-tupi/render/kod/` + `render/README.md` |
+| Центровка и субтитры Reels | «Автокредит» и «Долги» v3, ne-tupi/render/dolgi/film.py |
 | СДВГ-монтаж «Автобус» v2 | `ne-tupi/render/avtobus/kod-v2/compose_b.py` |
 | Кадр на весь экран | `ne-tupi/render/kvartira/kod/` |
 | Обложки | `render/zarplata/oblozhka/cover2.py`, `render/oblozhka/cover3.py` |
