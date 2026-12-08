@@ -2,6 +2,10 @@
 
 Рабочий Skill и CPU-движок для Windows-ноутбука даже с 1 ГБ VRAM. Все кадры обрабатываются процессором, финальное видео создаётся через FFmpeg. Нужны **Python 3.10+**, библиотека **Pillow** и установленный **FFmpeg**. **Rhubarb** необязателен: он улучшает синхронизацию рта с записью.
 
+## Три чата с допросом перед производством
+
+Начни с [prompts/README.md](prompts/README.md). Там лежат три готовых промпта для отдельных чатов: [сценарист](prompts/01-СЦЕНАРИСТ.md), [художник](prompts/02-ХУДОЖНИК.md), [аниматор](prompts/03-АНИМАТОР.md). Каждый чат задаёт вопросы небольшими порциями, фиксирует ответы и готовит материалы для следующего этапа.
+
 ## Установка
 
 1. Установи Python с [python.org/downloads](https://www.python.org/downloads/) и FFmpeg с [ffmpeg.org/download.html](https://ffmpeg.org/download.html). Проверь в PowerShell: `py -3 --version`, `ffmpeg -version`.
