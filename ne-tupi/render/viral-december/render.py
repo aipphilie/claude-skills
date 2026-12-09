@@ -66,7 +66,8 @@ def art(episode,scene,u,heading,cover=False):
             im.paste(im.crop((margin,485+margin//2,1080-margin,1250-margin//2)).resize((1080,765),Image.Resampling.BILINEAR),(0,485))
     d=ImageDraw.Draw(im)
     label(d,(540,269),"НЕ ТУПИ",39)
-    title(d,heading,397 if not cover else 610)
+    cover_y=507 if episode["id"]=="argument" else 610
+    title(d,heading,cover_y if cover else 397)
     if 2<=scene<=5 and not cover:
         active=min(3,scene-1)
         for i in range(1,4):
