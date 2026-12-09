@@ -153,11 +153,11 @@ def draw_argument(d,k,u,fg):
         d.ellipse((x-110,1090,x+110,1120),fill=GRAY)
     if k<=2:
         for j,text in enumerate(("ТЫ ВСЕГДА…","Я ТАК И ЗНАЛ")):
-            x=305+j*465;y=782+round(12*math.sin(3*u+j))
+            x=305+j*465;y=643+round(12*math.sin(3*u+j))
             box(d,(x-184,y-59,x+184,y+59),WHITE)
             label(d,(x,y),text,43,width=333)
     else:
-        box(d,(185,733,895,902),WHITE)
-        label(d,(540,813),"МЫ ВИДИМСЯ В ПЯТНИЦУ?",55,width=650)
+        box(d,(185,584,895,708),WHITE)
+        label(d,(540,647),"МЫ ВИДИМСЯ В ПЯТНИЦУ?",55,width=650)
 
 PROPS={"chocolate":draw_chocolate,"delivery":draw_delivery,"december":draw_december,"voice":draw_voice,"argument":draw_argument}
