@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Сколько стоит твоя свобода</title><style>*{box-sizing:border-box}html,body{margin:0;background:#0c0c0c}body{font-family:Oswald,"Arial Narrow",Arial,sans-serif;color:#171717}.root{width:1080px;height:1920px;position:relative;background:#0c0c0c;overflow:hidden}.layout{width:100%;height:100%;padding-top:340px;display:flex;flex-direction:column;align-items:center}.headline{color:#faf9f6;font-weight:800;font-size:86px;text-align:center;line-height:1.04;height:200px;letter-spacing:-.02em}.window{width:1080px;height:720px;overflow:hidden;position:relative;background:#faf9f6;isolation:isolate}.shot,.city,.near,.props,.grain{position:absolute;inset:0}.shot{background:#faf9f6;overflow:hidden;visibility:hidden}.city{inset:-38px;background:repeating-linear-gradient(90deg,transparent 0 74px,#d1cbc04a 75px 78px),repeating-linear-gradient(0deg,#faf9f6 0 73px,#d1cbc052 74px 77px)}.near{inset:400px -150px -160px;background:repeating-linear-gradient(90deg,#d9d3c7 0 2px,transparent 3px 107px),repeating-linear-gradient(0deg,#d9d3c7 0 2px,#eae5da 3px 66px);transform:perspective(370px) rotateX(28deg);transform-origin:center top;opacity:.76}.props>*{position:absolute;filter:drop-shadow(14px 22px 15px #1e150629)}.grain{z-index:25;pointer-events:none;opacity:.19;background-image:radial-gradient(circle at 1px 1px,#211a0d44 .55px,transparent .9px);background-size:5px 7px;mix-blend-mode:multiply}.shutter{position:absolute;inset:0;display:flex;z-index:24;pointer-events:none}.shutter i{width:50%;height:100%;background:repeating-linear-gradient(90deg,#1b1b1b 0 30px,#2e2e2e 31px 33px);border:4px solid #444}.shutter i:first-child{transform:translateX(-101%);border-right:12px solid #ffd60a}.shutter i:last-child{transform:translateX(101%);border-left:12px solid #ffd60a}.captions{height:95px;margin-top:96px;width:100%;position:relative}.caption{position:absolute;inset:0;display:grid;place-items:start center;visibility:hidden}.caption span{color:#151515;background:#ffd60a;padding:9px 26px;font-size:47px;font-weight:900;line-height:1.16;white-space:nowrap}.store{left:196px;top:118px;width:688px;height:477px;background:#d1c7b6;border:9px solid #171717;border-radius:20px 20px 4px 4px;text-align:center;overflow:hidden}.store>b{display:block;color:#171717;background:repeating-linear-gradient(95deg,#ffd60a 0 55px,#f2c410 56px 112px);font-size:73px;line-height:1.42;border-bottom:9px solid #171717}.glass{position:absolute;inset:114px 31px 20px;border:7px solid #171717;background:linear-gradient(119deg,transparent 18%,#fff9 19% 23%,transparent 24% 31%,#fff6 32% 38%,transparent 39%),linear-gradient(90deg,#c8dedf 49%,#171717 49% 51%,#e0ebeb 51%)}.tag{position:absolute;right:60px;top:166px;background:#ffd60a;border:5px solid #171717;box-shadow:8px 10px 0 #171717;width:240px;padding:12px;transform:rotate(-9deg);font-size:116px;font-weight:900;line-height:1}.tag:before{content:"";position:absolute;width:14px;height:14px;left:13px;top:12px;border-radius:50%;background:#171717}.person{left:91px;top:394px;width:85px;height:185px;border-radius:38px 38px 17px 17px;background:#171717;border-bottom:18px solid #ffd60a}.person i{position:absolute;width:64px;height:64px;border-radius:50%;background:#171717;left:10px;top:-57px}.person:after{content:"";position:absolute;top:20px;left:61px;width:110px;height:23px;background:#171717;border-radius:20px;transform:rotate(-24deg);transform-origin:left center}.receipt,.pricetag,.finalbill{background:#fffdf6;border:6px solid #171717;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.12;box-shadow:inset 0 0 0 12px #f0eadc;font-variant-numeric:tabular-nums}.receipt{left:110px;top:166px;width:375px;height:386px;transform:rotate(-11deg);gap:22px;font-size:47px}.receipt s{color:#762f26;text-decoration-thickness:7px}.basket{left:521px;top:328px;width:395px;height:230px;border:7px solid #171717;border-radius:18px 18px 48px 48px;background:repeating-linear-gradient(90deg,#ffd60a 0 31px,#eed16b 32px 38px);text-align:center}.basket b{display:block;background:#171717;color:#fff;font-size:49px;line-height:1.6}.groceries{position:absolute;left:27px;right:27px;bottom:218px;height:122px;display:flex;align-items:end;justify-content:center;gap:15px;z-index:-1}.groceries i{height:108px;width:81px;background:repeating-linear-gradient(0deg,#d4ddbf 0 20px,#91aa73 21px 24px);border:5px solid #171717;border-radius:10px;transform:rotate(-13deg)}.groceries i:nth-child(2){height:143px;background:repeating-linear-gradient(0deg,#f6a17f 0 25px,#ed6f48 26px 32px);transform:rotate(5deg)}.groceries i:nth-child(3){height:120px;background:#92b7bf;transform:rotate(15deg)}.picked{left:250px;top:117px;width:580px;height:450px;transform:rotate(-5deg);gap:27px}.picked strong{font-size:106px;white-space:nowrap;background:#ffd60a;padding:0 12px}.picked small{font-size:33px}.coins{display:flex;gap:4px;left:759px;top:520px;transform:rotate(-11deg)}.coins i{width:58px;height:34px;background:#ffd60a;border:4px solid #171717;border-radius:50%;box-shadow:0 7px 0 #bd8b00,0 11px 0 #171717}.formula{left:90px;top:165px;background:#fffdf6;border:7px solid #171717;width:900px;height:295px;display:flex;align-items:center;justify-content:center;gap:43px;transform:rotate(-4deg);font-size:116px;font-variant-numeric:tabular-nums}.formula b{background:#ffd60a;padding:8px 20px}.calculator{left:760px;top:464px;width:110px;height:130px;border-radius:14px;background:#171717;transform:rotate(12deg)}.calculator:before{content:"";position:absolute;inset:12px 12px auto;height:25px;border-radius:5px;background:#add0b4}.calculator:after{content:"";position:absolute;inset:49px 12px 10px;background:repeating-linear-gradient(0deg,transparent 0 7px,#fff 8px 15px),repeating-linear-gradient(90deg,#171717 0 8px,#333 9px 22px);border-radius:8px}.pricetag{top:162px;left:102px;height:350px;width:876px;transform:rotate(-4deg);background:#ffd60a;box-shadow:inset 0 0 0 12px #ffea80;gap:27px;font-size:53px}.pricetag strong{font-size:116px;white-space:nowrap}.result{left:575px;top:539px}.trim{left:344px;top:344px}.minus{top:112px;left:335px;font-size:84px;font-weight:900;line-height:1.2;background:#ffd60a;border:5px solid #171717;padding:12px 31px;transform:rotate(-6deg);white-space:nowrap}.smaller .tag{right:52px;top:170px;width:425px;font-size:65px;white-space:nowrap;padding:26px 16px}.smaller .tag small{font-size:25px;display:block;margin-bottom:8px}.finalbill{left:170px;top:143px;width:740px;height:420px;transform:rotate(-4deg);font-size:45px;gap:45px}.finalbill strong{font-size:100px;background:#ffd60a;padding:0 22px}.line{width:66%;border-bottom:5px dashed #171717}.pencil{top:430px;left:826px;width:22px;height:190px;background:#ffd60a;border:4px solid #171717;transform:rotate(36deg);border-bottom:23px solid #171717;border-top:26px solid #e48d82}</style></head>
+<body><main id="svoboda" class="root" data-composition-id="svoboda" data-start="0" data-duration="13.27" data-width="1080" data-height="1920">
+<div class="layout"><div class="headline">СКОЛЬКО СТОИТ<br>ТВОЯ СВОБОДА?</div>
+<div class="window" data-layout-allow-overflow><div class="shot" id="shot-0" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="store"><b>СВОБОДА</b><div class="glass"></div><div class="tag">?</div></div><div class="person"><i></i></div></div></div>
+<div class="shot" id="shot-1" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="receipt"><b>ЗАРПЛАТА</b><s>150 000 ₽</s></div><div class="basket"><b>РАСХОДЫ</b><div class="groceries"><i></i><i></i><i></i></div></div></div></div>
+<div class="shot" id="shot-2" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="receipt picked"><b>РАСХОДЫ</b><strong>50 000 ₽</strong><small>В МЕСЯЦ</small></div><div class="coins"><i></i><i></i><i></i></div></div></div>
+<div class="shot" id="shot-3" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="formula"><strong>50 000</strong><b>× 300</b></div><div class="calculator"><i></i></div></div></div>
+<div class="shot" id="shot-4" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="pricetag"><b>ЦЕНА СВОБОДЫ</b><strong>15 000 000 ₽</strong></div><div class="coins result"><i></i><i></i><i></i></div></div></div>
+<div class="shot" id="shot-5" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="basket trim"><b>РАСХОДЫ</b><div class="groceries"><i></i><i></i><i></i></div></div><div class="minus">−10 000 ₽</div></div></div>
+<div class="shot" id="shot-6" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="store smaller"><b>СВОБОДА</b><div class="glass"></div><div class="tag"><small>ЦЕЛЬ ДЕШЕВЛЕ НА</small><strong>3 МЛН ₽</strong></div></div></div></div>
+<div class="shot" id="shot-7" data-layout-allow-overflow><div class="city"></div><div class="near"></div><div class="props"><div class="finalbill"><b>МОИ РАСХОДЫ / МЕС.</b><strong>_____ × 300</strong><div class="line"></div></div><div class="pencil"></div></div></div><div class="shutter" data-layout-ignore><i></i><i></i></div><div class="grain" data-layout-ignore></div></div>
+<div class="captions"><div class="caption" id="cap-0"><span>ЦЕННИК НА СВОБОДУ</span></div><div class="caption" id="cap-1"><span>СЧИТАЙ ОТ РАСХОДОВ</span></div><div class="caption" id="cap-2"><span>ЗА ОДИН МЕСЯЦ</span></div><div class="caption" id="cap-3"><span>УМНОЖЬ НА 300</span></div><div class="caption" id="cap-4"><span>ОРИЕНТИР, НЕ ГАРАНТИЯ</span></div><div class="caption" id="cap-5"><span>УРЕЖЬ ЕЖЕМЕСЯЧНЫЕ ТРАТЫ</span></div><div class="caption" id="cap-6"><span>ЦЕЛЬ БЛИЖЕ</span></div><div class="caption" id="cap-7"><span>ПОСЧИТАЙ СВОЮ ЦИФРУ</span></div></div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script><script>window.__timelines = window.__timelines || {};
+const timeline = gsap.timeline({ paused: true });
+const shots = [{"start":0,"dur":1.65,"action":"door"},{"start":1.65,"dur":1.45,"action":"push"},{"start":3.1,"dur":1.48,"action":"zoom"},{"start":4.58,"dur":1.58,"action":"drop"},{"start":6.16,"dur":1.8,"action":"door"},{"start":7.96,"dur":1.48,"action":"push"},{"start":9.44,"dur":1.75,"action":"zoom"},{"start":11.19,"dur":2.08,"action":"drop"}];
+const doors = [".shutter i:first-child", ".shutter i:last-child"];
+shots.forEach(({start,dur,action}, index) => {
+  const shot = "#shot-" + index;
+  const previous = "#shot-" + (index - 1);
+  const caption = "#cap-" + index;
+  const end = start + dur;
+  const reveal = index === 0 ? 0 : start - .04;
+  timeline.set(shot, {visibility:"visible", zIndex:index + 1}, reveal);
+  if (index > 0) {
+    if (action === "door") {
+      timeline.fromTo(doors[0], {x:-550}, {x:0,duration:.13,ease:"power2.in"}, start-.17);
+      timeline.fromTo(doors[1], {x:550}, {x:0,duration:.13,ease:"power2.in"}, start-.17);
+      timeline.to(doors[0], {x:-550,duration:.22,ease:"power2.out"}, start-.04);
+      timeline.to(doors[1], {x:550,duration:.22,ease:"power2.out"}, start-.04);
+    } else if (action === "push") {
+      timeline.from(shot, {x:1080,duration:.27,ease:"power3.out"}, reveal);
+      timeline.to(previous, {x:-470,duration:.27,ease:"power3.out"}, reveal);
+    } else if (action === "drop") {
+      timeline.from(shot, {y:-720,duration:.24,ease:"power3.out"}, reveal);
+    } else {
+      timeline.to(previous, {scale:1.38,duration:.18,ease:"power2.in"}, reveal-.12);
+      timeline.from(shot, {scale:.88,filter:"blur(10px)",duration:.21,ease:"power3.out"}, reveal);
+    }
+    timeline.set(previous, {visibility:"hidden"}, start+.24);
+    timeline.set("#cap-" + (index - 1), {visibility:"hidden"}, start);
+  }
+  timeline.set(caption, {visibility:"visible"}, start);
+  timeline.from(caption + " span", {y:18,opacity:0,duration:.17,ease:"power2.out"}, start+.04);
+  timeline.fromTo(shot+" .city", {x:-12,scale:1.025}, {x:12,scale:1.07,duration:dur+.22,ease:"none"}, reveal);
+  timeline.fromTo(shot+" .near", {x:-34}, {x:34,duration:dur+.22,ease:"none"}, reveal);
+  timeline.fromTo(shot+" .props", {scale:1}, {scale:1.065,duration:dur+.22,ease:"none"}, reveal);
+  gsap.utils.toArray(shot+" .props > *").forEach((prop, propIndex) => {
+    timeline.from(prop, {y:propIndex===0?28:-45,opacity:0,duration:.28,ease:propIndex===0?"power3.out":"back.out(1.3)"}, start+.07+propIndex*.07);
+  });
+  const tag = document.querySelector(shot+" .tag");
+  if (tag) timeline.from(tag, {rotation:-24,scale:.76,duration:.42,ease:"back.out(1.6)"}, start+.16);
+  if (index===5) timeline.from(shot+" .groceries i:nth-child(2)", {y:86,duration:.43,ease:"power2.out"},start+.16);
+});
+window.__timelines.svoboda = timeline;
+if (!window.location.search.includes("render")) {
+  const query = new URLSearchParams(location.search);
+  if (query.has("time")) timeline.totalTime(Number(query.get("time")));
+  if (query.has("play")) {
+    const fit = () => {
+      const root = document.getElementById("svoboda");
+      root.style.zoom = Math.min(innerWidth / 1080, innerHeight / 1920);
+      root.style.margin = "0 auto";
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    document.getElementById("svoboda").addEventListener("click", () => timeline.restart());
+    timeline.play(0);
+  }
+}</script></body></html>
