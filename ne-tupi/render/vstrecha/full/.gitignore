@@ -1,0 +1,7 @@
+frames/
+*.mp4
+node_modules/
+out/
+voice.mp3
+mix.wav
+align.json
