@@ -5,3 +5,6 @@ out/
 voice.mp3
 mix.wav
 align.json
+
+final-frames/
+channel.wav

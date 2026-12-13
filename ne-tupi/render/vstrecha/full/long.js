@@ -68,7 +68,7 @@ function scene(f){
   bubbles(547,355,1,710,q?' ':'НУ, ТОГДА РЕШИМ ПОБЛИЖЕ',Y,45);
   if(q)for(let i=0;i<3;i++)circ(503+i*44,347+10*sin(t*11-i),12,I);
   if(!q)txt('Прочитали все 11',705,494,41,T)
- }else if(f<1005){calendar((f-960)/34);bubbles(515,382,out(f,966,974),678,'ПОБЛИЖЕ К ЧЕМУ?',Y,69)}
+ }else if(f<1005){calendar((f-960)/35);bubbles(515,382,out(f,966,974),678,'ПОБЛИЖЕ К ЧЕМУ?',Y,69)}
  else if(f<1181){bg(black);shelter((f-1005)*4.65/176)}
  else if(f<1280){
   pitch(.9);const q=e(f,1191,1240);
@@ -111,5 +111,5 @@ film=function(f){
  badge(u,f-797);
  const [s,a,b]=lines.findLast(x=>x[0]<=f);
  txt(a,540,1366,67,W,882);txt(b,540,1457+10*(1-out(f,s,s+4)),72,Y,884);
- txt('ТЕСТОВЫЙ МАКЕТ',540,1630,32,'#999999')
+ if(!window.channelVoice)txt('ТЕСТОВЫЙ МАКЕТ',540,1630,32,'#999999')
 }
