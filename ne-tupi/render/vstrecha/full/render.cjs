@@ -14,14 +14,22 @@ const fs=require('node:fs'),{chromium}=require('playwright');
  await page.addScriptTag({path:'../v6/popup.js'});
  await page.evaluate(rows=>window.lines=rows,JSON.parse(fs.readFileSync('lines.json')));
  await page.addScriptTag({path:'long.js'});
- const dir=process.env.OUT||'frames';fs.mkdirSync(dir,{recursive:true});
- const list=process.argv.length>2?process.argv.slice(2).map(Number):Array.from({length:1824},(_,i)=>i);
+ const timing=process.env.CHANNEL==='1'?JSON.parse(fs.readFileSync('timing.json')):null;
+ if(timing)await page.evaluate(()=>window.channelVoice=true);
+ const dir=process.env.OUT||(timing?'final-frames':'frames');fs.mkdirSync(dir,{recursive:true});
+ const list=process.argv.length>2?process.argv.slice(2).map(Number):Array.from({length:timing?timing.at(-1)[1]:1824},(_,i)=>i);
  for(const f of list){
+ let source=f;
+ if(timing){
+ const i=timing.findLastIndex(row=>row[1]<=f);
+ const [a,b]=timing[i],[x,y]=timing[i+1];
+ source=a+(f-b)*(x-a)/(y-b);
+ }
  const data=await page.evaluate(n=>{
  const capture=()=>document.querySelector('canvas').toDataURL('image/jpeg',.946).split(',')[1];
  film(n);
  return capture();
- },f);
+ },source);
  fs.writeFileSync(dir+'/'+String(f).padStart(4,'0')+'.jpg',Buffer.from(data,'base64'));
  }
  }finally{await browser.close()}
