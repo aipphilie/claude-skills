@@ -6,6 +6,8 @@ metadata:
   modified: 2026-11-16T18:33:34.116Z
 ---
 
+> Для роликов см. [ограничения и раскадровку от 13.12.2026](../branding/ne-vpn/REELS.md). Указание ниже про 2024 год неполное. Смена рекламной формулировки сама по себе не разрешает размещение.
+
 2026-11-16: Ярослав запускает VPN-сервис — Telegram-бот @vpnnetupi_bot, собран в конструкторе «Subs | VPN Конструктор». Название «NE VPN», стиль бренда «Не тупи» (чёрный человечек, белый/жёлтый #FFD60A).
 
 Оформление: /mnt/project-files/ne-vpn/ (TEKSTY.md — все поля для копирования, avatar-A-shchit.png реком., avatar-B-lenta.png, avatar-C-zheltyj.png, start-kartinka.png 1280×720, kod/ne_vpn.py). В репо ne-tupi/branding/ne-vpn/, PR #51 влит в main 2026-11-18, Ярослав одобрил всё как есть.
