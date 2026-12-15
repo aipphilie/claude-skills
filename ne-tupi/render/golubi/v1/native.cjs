@@ -3,7 +3,7 @@ const {createCanvas,Path2D,loadImage,GlobalFonts}=require(process.env.CANVAS||pr
 GlobalFonts.registerFromPath('../../odin/kod/fonts/Oswald-Bold.ttf','Os')
 const canvas=createCanvas(1080,1920),document={querySelector:()=>canvas}
 const lines=fs.readFileSync('cues.txt','utf8').trim().split('\n').map(l=>l.split('|'))
-const src=fs.readFileSync('../../vstrecha/v2/film.js','utf8').split('function glow(')[0]+fs.readFileSync('../../botinki/v3/sponsor.js','utf8').split('function brand(')[1].split('\n}')[0].replace(/^/,'function brand(')+'\n}\n'+fs.readFileSync('film.js','utf8')
+const src=fs.readFileSync('../../vstrecha/v2/film.js','utf8').split('function glow(')[0]+fs.readFileSync('../../../branding/ne-vpn/banner.js','utf8')+'\n'+fs.readFileSync('film.js','utf8')
 ;(async()=>{
  const logo=await loadImage('../../../branding/ne-vpn/avatar-A-shchit.png')
  if(process.argv[2]==='poster'){eval(src+fs.readFileSync('poster.js','utf8')+';poster()');fs.writeFileSync('Cover.png',canvas.toBuffer('image/png'));return}

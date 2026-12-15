@@ -10,7 +10,7 @@ def stamp(t):
  return f'00:{n//60000:02}:{n//1000%60:02},{n%1000:03}'
 def prep(i):
  t,n,s=rows[i];t=float(t);n=int(n)
- end={29:61.78,33:20.35,11:24.06,23:47.55,27:57.34}.get(i,float(rows[(i+1)%34][0]))
+ end={29:61.78,34:21.55,11:24.06,23:47.55,27:57.34}.get(i,float(rows[(i+1)%len(rows)][0]))
  x=decode(f'raw/{i}.mp3')
  ids=np.where(abs(x)>.009)[0];x=x[max(0,ids[0]-1100):ids[-1]+2200]
  if i in (4,28,33,23):
@@ -64,7 +64,9 @@ for j,(t,k) in enumerate(fx):
  x=cache[k].copy();x*=np.minimum(1,np.arange(len(x))[::-1]/5500)
  put(t,x,.12 if k in [4,5,6,13,41] else .175,.19*(-1)**j)
 bed=base.copy()
-for name,ids in [('clean',list(range(30))),('ad',list(range(6))+list(range(30,34))+list(range(10,30)))]:
+import sys
+for name,ids in [('clean',list(range(30))),('ad',list(range(6))+list(range(30,35))+list(range(11,30)))]:
+ if len(sys.argv)>1 and name not in sys.argv[1:]:continue
  base=bed.copy();srt=[]
  for j,i in enumerate(ids):
   t,end,x=clips[i];put(t,x)

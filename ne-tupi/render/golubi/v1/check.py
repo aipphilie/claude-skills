@@ -7,6 +7,7 @@ for name,ver in [('Golubi','clean'),('Golubi-NE','ad')]:
  assert all(abs(float(s['duration'])-62)<.03 for s in [a,v])
  caps=Path(ver+'.srt').read_text()
  assert caps.count('-->')==30 and ('NE VPN' in caps)==(ver=='ad')
+ assert ('Ссылка в шапке профиля.' in caps)==(ver=='ad')
  x=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-xerror','-i',p,'-vn','-f','f32le','-ac','1','-ar','24000','-']),np.float32)
  print(name,v['duration'],a['duration'],v['nb_frames'],float(abs(x).max()))
  assert max(abs(x))<1.01

@@ -6,7 +6,7 @@ const fs=require('node:fs'),{chromium}=require('playwright'),{once}=require('eve
  const data=file=>fs.readFileSync(file).toString('base64')
  await p.setContent('<style>@font-face{font-family:Os;src:url(data:font/ttf;base64,'+data('../../odin/kod/fonts/Oswald-Bold.ttf')+')}</style><canvas width="1080" height="1920"></canvas>')
  await p.evaluate(async ([rows,img])=>{await document.fonts.load('60px Os');window.lines=rows;window.logo=new Image();logo.src='data:image/png;base64,'+img;await logo.decode()},[fs.readFileSync('cues.txt','utf8').trim().split('\n').map(l=>l.split('|')),data('../../../branding/ne-vpn/avatar-A-shchit.png')])
- await p.addScriptTag({content:fs.readFileSync('../../vstrecha/v2/film.js','utf8').split('function glow(')[0]+fs.readFileSync('../../botinki/v3/sponsor.js','utf8').split('function brand(')[1].split('\n}')[0].replace(/^/,'function brand(')+'\n}\n'+fs.readFileSync('film.js','utf8')})
+ await p.addScriptTag({content:fs.readFileSync('../../vstrecha/v2/film.js','utf8').split('function glow(')[0]+fs.readFileSync('../../../branding/ne-vpn/banner.js','utf8')+'\n'+fs.readFileSync('film.js','utf8')})
  const ad=process.argv[2]==='ad',test=process.argv.slice(3).map(Number)
  const list=test.length?test:Array.from({length:1860},(_,i)=>i/30)
  for(let t of list){
