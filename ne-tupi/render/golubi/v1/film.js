@@ -178,12 +178,13 @@ const cards=[[0,'ГОЛУБИ — ДЕТЁНЫШИ','САМОЛЁТОВ?!'],[5.4
 function draw(n,ad){
  let t=n/30;c.lineJoin=c.lineCap='round';bg('#08090c')
  let [tm,title,sub]=cards.filter(v=>t>=v[0]).pop(),k=1-out(t,tm,tm+.32)
- let u=ad?e(t,13.43,13.9)-e(t,19.93,20.35):0
+ let u=ad?e(t,13.43,13.9)-e(t,21.11,21.55):0
  if(ad)brand(u,n-409)
  else{rect(368,217,344,60,'#181b22',2,30,'#373d46');circ(406,247,9,red);txt('НЕ ТУПИ   /   АБСУРД 01',553,245,27,W)}
  alpha(1-u,()=>{txt(title,540,360,79+6*k,W,910);txt(sub,540,463,95+7*k,Y,910)})
  clip(0,600,1080,720,()=>at(0,600,1,0,()=>trans(t,ad)))
- let row=lines.filter((v,i)=>(ad&&t>=13.6&&t<20.35?i>=30:i<30)&&t>=+v[0]).pop(),dt=t-row[0],parts=row[2].toUpperCase().split('/'),pop=1+.09*sin(A*r(dt,0,.19))
+ if(ad&&t>=13.6&&t<21.55)txt('РЕКЛАМА',532,1558,32,W,290)
+ let row=lines.filter((v,i)=>(ad&&t>=13.6&&t<21.55?i>=30:i<30)&&t>=+v[0]).pop(),dt=t-row[0],parts=row[2].toUpperCase().split('/'),pop=1+.09*sin(A*r(dt,0,.19))
  if(!(t>23.98&&t<24.72||t>47.39&&t<48.14||t>57.19&&t<57.46||t>61.68)){
  parts.forEach((s,i)=>txt(s,532,parts.length===1?1457:1414+i*86,70*pop,i===parts.length-1?Y:W,910))}
  rect(235,1591,610,6,'#32343b',0,3);rect(235,1591,610*t/62,6,Y,0,3);at(235+610*t/62,1594,.043,0,()=>plane(0,0,1,t,0,0,false))
