@@ -1,5 +1,7 @@
 # Мои скиллы для Claude Code
 
+[Общая карта навыков для сценариев и роликов всех проектов](SKILLS.md)
+
 Открывайте облачную сессию Claude Code с этим репозиторием, и скиллы подключатся автоматически.
 
 - `.claude/skills/` — скиллы: HyperFrames, ui-ux-pro-max, taste-skill, impeccable, emilkowalski/skills
