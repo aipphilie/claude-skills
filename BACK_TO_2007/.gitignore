@@ -16,3 +16,5 @@ __pycache__/
 !/out/ACTING_18s.srt
 !/out/ACTING_18s.ass
 .ruff_cache/
+!/out/ACTING_mobile.mp4
+!/out/CAST_match.png
