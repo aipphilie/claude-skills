@@ -1,0 +1,162 @@
+{
+  "text": "Я опять в сметане?",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 2700,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 2700,
+      "end": 9511,
+      "mouth": "C",
+      "phone": "ˈ"
+    },
+    {
+      "start": 9511,
+      "end": 11369,
+      "mouth": "C",
+      "phone": "j"
+    },
+    {
+      "start": 11369,
+      "end": 14465,
+      "mouth": "A",
+      "phone": "a"
+    },
+    {
+      "start": 14465,
+      "end": 16322,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 16322,
+      "end": 17561,
+      "mouth": "A",
+      "phone": "ʌ"
+    },
+    {
+      "start": 17561,
+      "end": 20037,
+      "mouth": "MBP",
+      "phone": "p"
+    },
+    {
+      "start": 20037,
+      "end": 21895,
+      "mouth": "MBP",
+      "phone": "ʲ"
+    },
+    {
+      "start": 21895,
+      "end": 24372,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 24372,
+      "end": 25610,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 25610,
+      "end": 26849,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 26849,
+      "end": 28087,
+      "mouth": "SH",
+      "phone": "ʲ"
+    },
+    {
+      "start": 28087,
+      "end": 29325,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 29325,
+      "end": 30564,
+      "mouth": "FV",
+      "phone": "f"
+    },
+    {
+      "start": 30564,
+      "end": 32421,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 32421,
+      "end": 33660,
+      "mouth": "C",
+      "phone": "s"
+    },
+    {
+      "start": 33660,
+      "end": 34898,
+      "mouth": "MBP",
+      "phone": "m"
+    },
+    {
+      "start": 34898,
+      "end": 37994,
+      "mouth": "MBP",
+      "phone": "ʲ"
+    },
+    {
+      "start": 37994,
+      "end": 40471,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 40471,
+      "end": 44186,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 44186,
+      "end": 47282,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 47282,
+      "end": 51616,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 51616,
+      "end": 54093,
+      "mouth": "C",
+      "phone": "n"
+    },
+    {
+      "start": 54093,
+      "end": 61524,
+      "mouth": "C",
+      "phone": "ʲ"
+    },
+    {
+      "start": 61524,
+      "end": 70654,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 70654,
+      "end": 74154,
+      "mouth": "rest",
+      "phone": ""
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "text": "Пап… а можно я тебя обниму?",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 2700,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 2700,
+      "end": 4639,
+      "mouth": "MBP",
+      "phone": "p"
+    },
+    {
+      "start": 4639,
+      "end": 9485,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 9485,
+      "end": 11908,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 11908,
+      "end": 19423,
+      "mouth": "MBP",
+      "phone": "p"
+    },
+    {
+      "start": 19423,
+      "end": 48663,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 48663,
+      "end": 51571,
+      "mouth": "A",
+      "phone": "a"
+    },
+    {
+      "start": 51571,
+      "end": 53994,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 53994,
+      "end": 57386,
+      "mouth": "MBP",
+      "phone": "m"
+    },
+    {
+      "start": 57386,
+      "end": 60778,
+      "mouth": "O",
+      "phone": "ˈ"
+    },
+    {
+      "start": 60778,
+      "end": 63686,
+      "mouth": "O",
+      "phone": "o"
+    },
+    {
+      "start": 63686,
+      "end": 67078,
+      "mouth": "SH",
+      "phone": "ʒ"
+    },
+    {
+      "start": 67078,
+      "end": 69016,
+      "mouth": "C",
+      "phone": "n"
+    },
+    {
+      "start": 69016,
+      "end": 70955,
+      "mouth": "A",
+      "phone": "ʌ"
+    },
+    {
+      "start": 70955,
+      "end": 71924,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 71924,
+      "end": 74347,
+      "mouth": "C",
+      "phone": "ˈ"
+    },
+    {
+      "start": 74347,
+      "end": 76285,
+      "mouth": "C",
+      "phone": "j"
+    },
+    {
+      "start": 76285,
+      "end": 79193,
+      "mouth": "A",
+      "phone": "a"
+    },
+    {
+      "start": 79193,
+      "end": 80162,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 80162,
+      "end": 82101,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 82101,
+      "end": 84039,
+      "mouth": "SH",
+      "phone": "ʲ"
+    },
+    {
+      "start": 84039,
+      "end": 86462,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 86462,
+      "end": 89370,
+      "mouth": "MBP",
+      "phone": "b"
+    },
+    {
+      "start": 89370,
+      "end": 91308,
+      "mouth": "MBP",
+      "phone": "ʲ"
+    },
+    {
+      "start": 91308,
+      "end": 93246,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 93246,
+      "end": 95669,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 95669,
+      "end": 98577,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 98577,
+      "end": 100515,
+      "mouth": "A",
+      "phone": "ʌ"
+    },
+    {
+      "start": 100515,
+      "end": 103423,
+      "mouth": "MBP",
+      "phone": "b"
+    },
+    {
+      "start": 103423,
+      "end": 106815,
+      "mouth": "C",
+      "phone": "n"
+    },
+    {
+      "start": 106815,
+      "end": 110207,
+      "mouth": "C",
+      "phone": "ʲ"
+    },
+    {
+      "start": 110207,
+      "end": 112630,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 112630,
+      "end": 116507,
+      "mouth": "MBP",
+      "phone": "m"
+    },
+    {
+      "start": 116507,
+      "end": 120869,
+      "mouth": "U",
+      "phone": "ˈ"
+    },
+    {
+      "start": 120869,
+      "end": 127899,
+      "mouth": "U",
+      "phone": "u"
+    },
+    {
+      "start": 127899,
+      "end": 131399,
+      "mouth": "rest",
+      "phone": ""
+    }
+  ]
+}

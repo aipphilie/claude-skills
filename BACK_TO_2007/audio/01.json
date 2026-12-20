@@ -1,0 +1,240 @@
+{
+  "text": "Ты чего на меня так смотришь?",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 2700,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 2700,
+      "end": 6415,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 6415,
+      "end": 8272,
+      "mouth": "C",
+      "phone": "ˈ"
+    },
+    {
+      "start": 8272,
+      "end": 9511,
+      "mouth": "E",
+      "phone": "y"
+    },
+    {
+      "start": 9511,
+      "end": 10749,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 10749,
+      "end": 11988,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 11988,
+      "end": 14464,
+      "mouth": "SH",
+      "phone": "ʃ"
+    },
+    {
+      "start": 14464,
+      "end": 15703,
+      "mouth": "SH",
+      "phone": "ʲ"
+    },
+    {
+      "start": 15703,
+      "end": 17560,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 17560,
+      "end": 19418,
+      "mouth": "FV",
+      "phone": "v"
+    },
+    {
+      "start": 19418,
+      "end": 20656,
+      "mouth": "O",
+      "phone": "ˈ"
+    },
+    {
+      "start": 20656,
+      "end": 24372,
+      "mouth": "O",
+      "phone": "o"
+    },
+    {
+      "start": 24372,
+      "end": 26229,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 26229,
+      "end": 28087,
+      "mouth": "C",
+      "phone": "n"
+    },
+    {
+      "start": 28087,
+      "end": 30564,
+      "mouth": "A",
+      "phone": "ə"
+    },
+    {
+      "start": 30564,
+      "end": 32421,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 32421,
+      "end": 33660,
+      "mouth": "MBP",
+      "phone": "m"
+    },
+    {
+      "start": 33660,
+      "end": 34898,
+      "mouth": "MBP",
+      "phone": "ʲ"
+    },
+    {
+      "start": 34898,
+      "end": 36755,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 36755,
+      "end": 38613,
+      "mouth": "C",
+      "phone": "n"
+    },
+    {
+      "start": 38613,
+      "end": 40471,
+      "mouth": "C",
+      "phone": "ʲ"
+    },
+    {
+      "start": 40471,
+      "end": 41709,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 41709,
+      "end": 44805,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 44805,
+      "end": 47901,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 47901,
+      "end": 49759,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 49759,
+      "end": 52235,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 52235,
+      "end": 54712,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 54712,
+      "end": 58427,
+      "mouth": "C",
+      "phone": "k"
+    },
+    {
+      "start": 58427,
+      "end": 61523,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 61523,
+      "end": 64000,
+      "mouth": "C",
+      "phone": "s"
+    },
+    {
+      "start": 64000,
+      "end": 67715,
+      "mouth": "MBP",
+      "phone": "m"
+    },
+    {
+      "start": 67715,
+      "end": 72669,
+      "mouth": "O",
+      "phone": "ˈ"
+    },
+    {
+      "start": 72669,
+      "end": 75146,
+      "mouth": "O",
+      "phone": "o"
+    },
+    {
+      "start": 75146,
+      "end": 78242,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 78242,
+      "end": 81338,
+      "mouth": "C",
+      "phone": "r"
+    },
+    {
+      "start": 81338,
+      "end": 83815,
+      "mouth": "C",
+      "phone": "ʲ"
+    },
+    {
+      "start": 83815,
+      "end": 90007,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 90007,
+      "end": 96041,
+      "mouth": "SH",
+      "phone": "ʃ"
+    },
+    {
+      "start": 96041,
+      "end": 99541,
+      "mouth": "rest",
+      "phone": ""
+    }
+  ]
+}

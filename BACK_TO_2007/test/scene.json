@@ -1,0 +1,10 @@
+{
+ "id":"ACTING_18s","status":"draft","fps":30,"width":1080,"height":1920,"frames":540,
+ "shots":[["spoon",0,90],["father",90,180],["memory",180,300],["request",300,420],["hug",420,540]],
+ "lines":[
+ {"wav":"01.wav","speaker":"father","start":9,"end":80,"visible_mouth":false,"text":"Ты чего на меня так смотришь?"},
+ {"wav":"02.wav","speaker":"father","start":108,"end":159,"visible_mouth":true,"text":"Я опять в сметане?"},
+ {"wav":"03.wav","speaker":"inner_34","start":191,"end":265,"visible_mouth":false,"text":"Я уже забыл, как он шутит."},
+ {"wav":"04.wav","speaker":"hero_15","start":304,"end":405,"visible_mouth":true,"text":"Пап… а можно я тебя обниму?"},
+ {"wav":"05.wav","speaker":"father","start":430,"end":509,"visible_mouth":true,"text":"А ты с каких пор спрашиваешь?"}
+ ]}

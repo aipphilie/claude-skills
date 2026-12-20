@@ -1,0 +1,6 @@
+{
+  "freeze": {"turn": 0.1, "look": [9,12], "lid": 0.09, "brow": -1, "slope": -3, "kind": "breath", "smile": -2, "wet": 0},
+  "recognition": {"turn": 0.68, "look": [15,-6], "lid": 0, "brow": 8, "slope": 4, "kind": "breath", "smile": -4, "wet": 0},
+  "tears": {"turn": 0.36, "look": [7,7], "lid": 0.26, "brow": 2, "slope": 14, "kind": "MBP", "smile": -8, "wet": 0.91},
+  "relief": {"turn": 0.57, "look": [14,-10], "lid": 1, "brow": 3, "slope": 10, "kind": "rest", "smile": 11, "wet": 0.8}
+}

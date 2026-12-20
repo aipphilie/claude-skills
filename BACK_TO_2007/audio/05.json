@@ -1,0 +1,216 @@
+{
+  "text": "А ты с каких пор спрашиваешь?",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 2700,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 2700,
+      "end": 5796,
+      "mouth": "A",
+      "phone": "a"
+    },
+    {
+      "start": 5796,
+      "end": 9511,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 9511,
+      "end": 10749,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 10749,
+      "end": 13226,
+      "mouth": "C",
+      "phone": "ˈ"
+    },
+    {
+      "start": 13226,
+      "end": 15084,
+      "mouth": "E",
+      "phone": "y"
+    },
+    {
+      "start": 15084,
+      "end": 17560,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 17560,
+      "end": 19418,
+      "mouth": "C",
+      "phone": "s"
+    },
+    {
+      "start": 19418,
+      "end": 21276,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 21276,
+      "end": 24372,
+      "mouth": "C",
+      "phone": "k"
+    },
+    {
+      "start": 24372,
+      "end": 27468,
+      "mouth": "A",
+      "phone": "a"
+    },
+    {
+      "start": 27468,
+      "end": 30564,
+      "mouth": "C",
+      "phone": "k"
+    },
+    {
+      "start": 30564,
+      "end": 33040,
+      "mouth": "C",
+      "phone": "ʲ"
+    },
+    {
+      "start": 33040,
+      "end": 36755,
+      "mouth": "E",
+      "phone": "ˈ"
+    },
+    {
+      "start": 36755,
+      "end": 37994,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 37994,
+      "end": 41090,
+      "mouth": "C",
+      "phone": "x"
+    },
+    {
+      "start": 41090,
+      "end": 45424,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 45424,
+      "end": 47282,
+      "mouth": "MBP",
+      "phone": "p"
+    },
+    {
+      "start": 47282,
+      "end": 49759,
+      "mouth": "O",
+      "phone": "ˈ"
+    },
+    {
+      "start": 49759,
+      "end": 51616,
+      "mouth": "O",
+      "phone": "o"
+    },
+    {
+      "start": 51616,
+      "end": 55951,
+      "mouth": "C",
+      "phone": "r"
+    },
+    {
+      "start": 55951,
+      "end": 59047,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 59047,
+      "end": 61523,
+      "mouth": "C",
+      "phone": "s"
+    },
+    {
+      "start": 61523,
+      "end": 65239,
+      "mouth": "MBP",
+      "phone": "p"
+    },
+    {
+      "start": 65239,
+      "end": 69573,
+      "mouth": "C",
+      "phone": "r"
+    },
+    {
+      "start": 69573,
+      "end": 73907,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 73907,
+      "end": 77623,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 77623,
+      "end": 82576,
+      "mouth": "SH",
+      "phone": "ʃ"
+    },
+    {
+      "start": 82576,
+      "end": 84434,
+      "mouth": "E",
+      "phone": "y"
+    },
+    {
+      "start": 84434,
+      "end": 88149,
+      "mouth": "FV",
+      "phone": "v"
+    },
+    {
+      "start": 88149,
+      "end": 91864,
+      "mouth": "A",
+      "phone": "ʌ"
+    },
+    {
+      "start": 91864,
+      "end": 96818,
+      "mouth": "C",
+      "phone": "j"
+    },
+    {
+      "start": 96818,
+      "end": 101152,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 101152,
+      "end": 109044,
+      "mouth": "SH",
+      "phone": "ʃ"
+    },
+    {
+      "start": 109044,
+      "end": 112544,
+      "mouth": "rest",
+      "phone": ""
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "text": "Я уже забыл, как он шутит.",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 2700,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 2700,
+      "end": 4406,
+      "mouth": "C",
+      "phone": "ˈ"
+    },
+    {
+      "start": 4406,
+      "end": 7249,
+      "mouth": "C",
+      "phone": "j"
+    },
+    {
+      "start": 7249,
+      "end": 8955,
+      "mouth": "A",
+      "phone": "a"
+    },
+    {
+      "start": 8955,
+      "end": 11799,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 11799,
+      "end": 15779,
+      "mouth": "U",
+      "phone": "ˈ"
+    },
+    {
+      "start": 15779,
+      "end": 17485,
+      "mouth": "U",
+      "phone": "u"
+    },
+    {
+      "start": 17485,
+      "end": 20328,
+      "mouth": "SH",
+      "phone": "ʒ"
+    },
+    {
+      "start": 20328,
+      "end": 24309,
+      "mouth": "E",
+      "phone": "y"
+    },
+    {
+      "start": 24309,
+      "end": 28858,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 28858,
+      "end": 32270,
+      "mouth": "C",
+      "phone": "z"
+    },
+    {
+      "start": 32270,
+      "end": 35682,
+      "mouth": "A",
+      "phone": "a"
+    },
+    {
+      "start": 35682,
+      "end": 40800,
+      "mouth": "MBP",
+      "phone": "b"
+    },
+    {
+      "start": 40800,
+      "end": 43075,
+      "mouth": "C",
+      "phone": "ˈ"
+    },
+    {
+      "start": 43075,
+      "end": 46486,
+      "mouth": "E",
+      "phone": "y"
+    },
+    {
+      "start": 46486,
+      "end": 48192,
+      "mouth": "C",
+      "phone": "ɭ"
+    },
+    {
+      "start": 48192,
+      "end": 50467,
+      "mouth": "rest",
+      "phone": ","
+    },
+    {
+      "start": 50467,
+      "end": 52173,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 52173,
+      "end": 54448,
+      "mouth": "C",
+      "phone": "k"
+    },
+    {
+      "start": 54448,
+      "end": 57291,
+      "mouth": "A",
+      "phone": "ˈ"
+    },
+    {
+      "start": 57291,
+      "end": 58997,
+      "mouth": "A",
+      "phone": "ɑ"
+    },
+    {
+      "start": 58997,
+      "end": 62409,
+      "mouth": "C",
+      "phone": "k"
+    },
+    {
+      "start": 62409,
+      "end": 64683,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 64683,
+      "end": 66958,
+      "mouth": "O",
+      "phone": "ˈ"
+    },
+    {
+      "start": 66958,
+      "end": 69233,
+      "mouth": "O",
+      "phone": "o"
+    },
+    {
+      "start": 69233,
+      "end": 72076,
+      "mouth": "C",
+      "phone": "n"
+    },
+    {
+      "start": 72076,
+      "end": 74919,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 74919,
+      "end": 78331,
+      "mouth": "SH",
+      "phone": "ʃ"
+    },
+    {
+      "start": 78331,
+      "end": 81743,
+      "mouth": "U",
+      "phone": "ˈ"
+    },
+    {
+      "start": 81743,
+      "end": 85155,
+      "mouth": "U",
+      "phone": "u"
+    },
+    {
+      "start": 85155,
+      "end": 87998,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 87998,
+      "end": 91979,
+      "mouth": "SH",
+      "phone": "ʲ"
+    },
+    {
+      "start": 91979,
+      "end": 94253,
+      "mouth": "E",
+      "phone": "i"
+    },
+    {
+      "start": 94253,
+      "end": 100502,
+      "mouth": "SH",
+      "phone": "t"
+    },
+    {
+      "start": 100502,
+      "end": 104002,
+      "mouth": "rest",
+      "phone": ""
+    }
+  ]
+}
