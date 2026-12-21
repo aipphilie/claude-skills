@@ -39,10 +39,11 @@ class Layer:
 
 class Model:
     def __init__(self, name, skin):
-        spec = json.loads(Path(f"art/{name}/2007/masks.json").read_text())
+        folder = {"adult":"hero/2026","godfather":"godfather/2026"}.get(name,f"{name}/2007")
+        spec = json.loads(Path(f"art/{folder}/masks.json").read_text())
         x, y = spec["offset"]
         self.origin = spec["origin"]
-        w, h = 480, 350
+        w, h = 480, 380 if name=="godfather" else 350
         self.rgb = np.array(Image.open(spec["sheet"]).convert("RGB"))[y : y + h, x : x + w]
         self.mask = coverage(spec["outline"], w, h)
         base = self.rgb.copy()
@@ -68,7 +69,7 @@ class Model:
         seeds = (
             [[(229, 144)], [(326, 152), (362, 140)]] if name == "hero" else [[(129, 108)], [(205, 101)]]
         )
-        for d, points in zip(spec["brows"], seeds):
+        for d, points in zip(spec["brows"], spec.get("seeds", seeds)):
             zone = coverage(d, w, h) > 0
             ink = connected(zone & (red < 245), points)
             rim = np.asarray(Image.fromarray(ink.astype("uint8")).filter(ImageFilter.MaxFilter(5))) > 0
@@ -87,7 +88,7 @@ class Model:
             # Reconstruct the tiny portion of the iris concealed under the
             # original lid. Draw the contour over it at its new position.
             iris = self.rgb.copy()
-            iris[~inside] = [81, 88, 52]
+            iris[~inside] = [70,90,100] if name=="godfather" else [81,88,52]
             alpha = np.clip((1.035 - radius) * 10, 0, 1) * 255
             alpha[inside & original] = 255
             sclera = self.rgb.copy()
@@ -108,7 +109,7 @@ class Model:
             )
         # Overlap the chin under the cheeks so opening the mouth cannot
         # produce a transparent seam. Keep the hair and jaw on separate pivots.
-        seam = 283 if name == "father" else 289
+        seam = {"father":283,"godfather":316,"adult":300}.get(name,289)
         self.jaw = Layer(base, self.mask * (yy >= seam - 1))
         # Select the crown with a separate cut inside the dark hair fill.
         parting = 45 if name == "father" else 76

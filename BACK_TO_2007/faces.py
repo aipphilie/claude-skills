@@ -95,5 +95,5 @@ def face(c, name, turn, look, lid, brow, slope, kind, smile, wet=0, lag=0):
         if kind == "rest" and smile >= 9:
             model.mouth.draw(c, 14 * turn, 0)
         else:
-            with joint(c, x + 14 * turn, y + (111 if dad else 75)):
+            with joint(c, x + 14 * turn, y + {"father":111,"godfather":104,"adult":82}.get(name,75)):
                 lips(c, kind, smile, dad)
