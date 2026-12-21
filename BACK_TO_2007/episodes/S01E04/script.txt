@@ -1,0 +1,43 @@
+hundred|Liam|confident|Сотку. И он твой.
+voice|Chris|quietly|Мой адрес. И рядом... галочка стояла.
+call|George|gentle|Позвони маме. Спроси, к вам заходили?
+mom|Chris|worried|Мам, к нам сегодня кто-нибудь приходил?
+yday|Chris|curious|А вчера?
+windows|Chris|serious|Мамка говорит, вчера по квартирам ходили. Спрашивали, у кого окна во двор.
+you|George|quietly|А у вас?
+lot|Chris|hesitant|У меня вся стоянка как на ладони.
+home|George|softly|Пойдём. Я тебя провожу.
+age|Charlie|thoughtful|Мне опять пятнадцать. Я вернулся в две тысячи седьмой, когда папа ещё жив.
+job|Charlie|serious|Чтобы он бросил эту работу, семью кормить придётся мне.
+cash|Charlie|wry|Начинаю с восемнадцати рублей. И Лёхиной сотки.
+orders|Charlie|confident|Двое из класса заказали игры. Деньги отдадут, когда принесу.
+price|Will|casual|По шестьдесят.
+two|Chris|playful|А если два?
+deal|Will|brisk|Ладно, сотня.
+profit|Charlie|excited|Два по восемьдесят. Шестьдесят рублей останется сверху!
+turn|SFX|paper|Переворот купюры
+seller|Will|curious|Парни, телефон-то переписали?
+number|Liam|confused|Сто семнадцать... Лёх, это ты написал?
+mine|Chris|uneasy|Телефон я. А сто семнадцать — он.
+return|Liam|urgent|Стойте. Верните, пожалуйста.
+boys|Chris|concerned|А как же пацаны?
+tell|Liam|firm|Сам им скажу.
+empty|SFX|coins|Мелочь
+sun|Chris|serious|В воскресенье мужик у подъезда сказал, у них солярку воруют.
+paid|Chris|nervous|Дал сотку. Увидишь сто семнадцатую — звони.
+write|Chris|quietly|Я прямо на ней записал. Бумажки не было.
+did|Liam|tense|И ты позвонил?
+truck|Chris|earnest|Ага. Сказал, что машина проехала. Только за рулём точно не твой батя.
+why|Liam|surprised|Почему ты так решил?
+bike|Chris|confused|Да вы под моим окном велик чинили.
+doubt|Chris|hurt|Ты опять думаешь, я за деньги?..
+trust|Liam|softly|Лёх. Я тебе верю. Покажи, что ты написал.
+point|Chris|quietly|Вот. Только телефон.
+cross|SFX|pen|Отмена заказа
+dad|Liam|worried|Пап, Лёхе заплатили, чтоб он следил за твоей машиной.
+help|Chris|sadly|Я думал, я вам помогаю.
+sit|George|warmly|Садись, помощник.
+dial|SFX|keys|Набор номера
+line|Alice|neutral|Диспетчерская.
+boy|George|serious|В воскресенье вам мальчишка звонил. По сто семнадцатой.
+which|Alice|curious|Который из них?
