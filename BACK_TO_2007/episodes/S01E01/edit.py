@@ -28,9 +28,9 @@ REST = {
 SPEED = {"Charlie": 1.02, "Liam": 1.115, "George": 0.945, "Brian": 1.0}
 
 
-def read_take(key, voice):
-    stem = ROOT / "takes" / key
-    speed = SPEED[voice]
+def read_take(key, voice, root=ROOT, speed_map=SPEED):
+    stem = root / "takes" / key
+    speed = speed_map[voice]
     raw = subprocess.check_output(
         [
             "ffmpeg",

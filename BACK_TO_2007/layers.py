@@ -43,7 +43,7 @@ class Model:
         spec = json.loads(Path(f"art/{folder}/masks.json").read_text())
         x, y = spec["offset"]
         self.origin = spec["origin"]
-        w, h = 480, 380 if name=="godfather" else 350
+        w, h = 480, 380 if name in ("godfather","friend") else 350
         self.rgb = np.array(Image.open(spec["sheet"]).convert("RGB"))[y : y + h, x : x + w]
         self.mask = coverage(spec["outline"], w, h)
         base = self.rgb.copy()
@@ -70,6 +70,9 @@ class Model:
             [[(229, 144)], [(326, 152), (362, 140)]] if name == "hero" else [[(129, 108)], [(205, 101)]]
         )
         for d, points in zip(spec["brows"], spec.get("seeds", seeds)):
+            if not points:
+                self.brows.append(None)  # Hidden by the fringe.
+                continue
             zone = coverage(d, w, h) > 0
             ink = connected(zone & (red < 245), points)
             rim = np.asarray(Image.fromarray(ink.astype("uint8")).filter(ImageFilter.MaxFilter(5))) > 0
@@ -82,6 +85,9 @@ class Model:
             r = ((xx - ex) / rx) ** 2 + ((yy - ey) / ry) ** 2
             eye = connected((r < 1.32) & ((red < 237) | (blue > 160)), [(int(ex), int(ey))])
             edge_ink = (yy < iy - 12) & (r > 0.52) & (red < 150) & (green < 93)
+            if name == "friend":
+                # Keep only the dark lash line above the olive iris.
+                edge_ink &= red < 46
             inside = (r < 0.675) & ~edge_ink
             radius = ((xx - ix) / ir) ** 2 + ((yy - iy) / jr) ** 2
             original = radius < 1.16
@@ -92,6 +98,8 @@ class Model:
             alpha = np.clip((1.035 - radius) * 10, 0, 1) * 255
             alpha[inside & original] = 255
             sclera = self.rgb.copy()
+            if name == "friend":
+                sclera[inside] = [253, 251, 245]
             sclera[original & inside] = [253, 251, 245]
             margin = np.asarray(Image.fromarray(eye.astype("uint8")).filter(ImageFilter.MaxFilter(5))) > 0
             entire = eye | (margin & (red > 209))
@@ -109,7 +117,7 @@ class Model:
             )
         # Overlap the chin under the cheeks so opening the mouth cannot
         # produce a transparent seam. Keep the hair and jaw on separate pivots.
-        seam = {"father":283,"godfather":316,"adult":300}.get(name,289)
+        seam = {"father":283,"godfather":316,"adult":300,"friend":313}.get(name,289)
         self.jaw = Layer(base, self.mask * (yy >= seam - 1))
         # Select the crown with a separate cut inside the dark hair fill.
         parting = 45 if name == "father" else 76

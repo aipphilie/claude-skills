@@ -1,6 +1,7 @@
 """Episode-specific animation. Local frame clocks are driven by the dialogue edit."""
 
 import json
+from functools import lru_cache
 from bisect import bisect_right
 from math import sin, pi
 from pathlib import Path
@@ -33,7 +34,13 @@ from props import (
 
 ROOT = Path("episodes/S01E01")
 scenes = json.loads((ROOT / "timeline.json").read_text())
-subs = json.loads(Path("work/ep/subs.json").read_text())
+
+
+@lru_cache(None)
+def subtitles():
+    return json.loads(Path("work/ep/subs.json").read_text())
+
+
 rooms = skia.Image.open(str(ROOT / "art/rooms.png"))
 linear = skia.SamplingOptions(skia.FilterMode.kLinear)
 for who, coat in [("adult", "34384e"), ("godfather", "8b4e30")]:
@@ -520,7 +527,7 @@ def draw(c, n):
     t = f / (shot["end"] - shot["start"] - 1)
     shape = shot["mouth"][f] if f < len(shot["mouth"]) else "rest"
     compose(c, shot["id"], f, t, shape)
-    for a, b, sub in subs:
+    for a, b, sub in subtitles():
         if a <= n < b:
             lines = sub.splitlines()
             size = min(

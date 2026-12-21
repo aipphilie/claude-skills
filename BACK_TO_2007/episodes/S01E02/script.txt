@@ -1,0 +1,39 @@
+theft|Liam|urgent|Пап, звони в милицию! У тебя машину угнали!
+spare|George|calmly|Да погоди ты. В диспетчерской второй комплект.
+dial|Charlie|tense|Папа набрал номер базы. Я прилип к трубке.
+line|George|curious|Слушай, а кто у нас на сто семнадцатой?
+radio|Brian|casually|Так ты ж на ней и выехал. Минут двадцать назад.
+silence|George|stunned|А я, по-твоему, откуда звоню?
+click|Charlie|quietly|Крёстный положил трубку.
+book|Charlie|storytelling|Папа достал ту самую тетрадь, которую у меня забрали после аварии.
+mark|Charlie|surprised|И при мне поставил ещё один вопросительный знак.
+yesterday|Liam|curious|Пап, а вчера ты где был?
+bike|George|amused|Ну ты даёшь. Мы ж тебе велик чинили. Ты ещё весь в мазуте был.
+memory|Charlie|softly|Точно. Цепь я отмыл. А вот куртку мама так и не отстирала.
+promise|George|serious|Я сегодня копии путевых листов попрошу. А ты давай, дуй в школу.
+school|Charlie|wryly|Мне тридцать четыре года. И я опять опоздал на алгебру.
+desk|Chris|playful|Давай рюкзак. Я тебе место занял.
+face|Charlie|tense|Лёха. Из-за него я потерял квартиру.
+pocket|Charlie|sadly|А сейчас он мне полбулки оставил. С изюмом. Как я люблю.
+snack|Liam|quietly|Лёх, а чего пополам-то?
+food|Chris|amused|Ну, ты ж без завтрака вечно. Бери, я уже свою слопал.
+deal|Liam|hesitant|Слушай, ты ещё хочешь мой диск с гонками?
+price|Chris|excited|Да ты что! А сколько?
+hundred|Liam|confident|Сотку. И он твой.
+pay|Chris|playful|Держи. Только у меня условие.
+flinch|Charlie|tense|У меня аж руки похолодели. В прошлый раз он так же начал.
+echo|Chris|softly|Ты просто распишись. Мы же друзья.
+terms|Liam|nervous|Какое условие?
+race|Chris|laughing|Придёшь вечером и пройдёшь мне этот чёртов мост!
+relief|Charlie|relieved|Я чуть не заржал. Передо мной сидел пацан. Он ещё ничего мне не сделал.
+count|Charlie|thoughtful|Сто восемнадцать рублей. Завтра на рынок. Узнаю, почём там диски.
+home|Charlie|serious|Вечером папа сидел на кухне. Даже куртку не снял.
+proof|George|quietly|Сынок, глянь. Чья подпись?
+test|Liam|confused|Ну, твоя. У меня в дневнике такая же.
+paper|George|grave|Воскресенье. Я с тобой велик чиню, а тут я за город три ходки сделал.
+fuel|Charlie|tense|На папу списали сто сорок литров солярки.
+second|George|quietly|А теперь глянь на второй листок. Его мне по ошибке дали.
+same|Liam|puzzled|Тут тоже твоя подпись.
+date|George|serious|Ты на дату посмотри.
+reveal|Charlie|whispering|Восемнадцатое ноября. Следующее воскресенье.
+end|George|grave|Я ещё никуда не ездил, сынок. А груз уже сдал.

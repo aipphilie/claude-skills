@@ -1,5 +1,11 @@
 # Я вернулся в 2007-й
 
+## Серия 2 «Второй ключ» · 2 минуты 12,9 секунды
+
+[Для телефона](episodes/S01E02/mobile.mp4) · [Мастер](episodes/S01E02/S01E02.mp4) · [Отец у телефона](episodes/S01E02/mystery.jpg) · [Второй шанс](episodes/S01E02/friends.jpg) · [Подпись Reels](episodes/S01E02/instagram.txt) · [Сборка и сценарий](episodes/S01E02/WORKSHEET.md)
+
+Из корня репозитория запустите `./BACK_TO_2007/episodes/S01E02/build.sh`. Сборка использует общие модули и материалы серии 1. Локальные промежуточные файлы первой серии не нужны. У обеих версий вшитые субтитры и синтетическая озвучка ElevenLabs Free для некоммерческого использования с атрибуцией.
+
 ## Серия 1 «93 дня» · 2 минуты 36,7 секунды
 
 [Смотреть на телефоне](episodes/S01E01/mobile.mp4) · [1080×1920](episodes/S01E01/S01E01.mp4) · [Объятие](episodes/S01E01/family.jpg) · [Грузовик](episodes/S01E01/mystery.jpg) · [Описание Reels](episodes/S01E01/instagram.txt) · [Сценарий и сборка](episodes/S01E01/WORKSHEET.md)

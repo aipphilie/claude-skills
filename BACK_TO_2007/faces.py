@@ -41,7 +41,8 @@ def eye(c, model, i, turn, look, lid, brow, slope, wet):
             with joint(c, x, y):
                 Pen(c).shape("M-35 -4 Q-5 14 35 -5", w=6)
         with joint(c, x, y - 55 - brow - side * slope * 0.26, side * slope, pivot=(x, y - 55)):
-            model.brows[i].draw(c)
+            if model.brows[i] is not None:
+                model.brows[i].draw(c)
 
 
 def lips(c, kind, smile, dad):
@@ -95,5 +96,5 @@ def face(c, name, turn, look, lid, brow, slope, kind, smile, wet=0, lag=0):
         if kind == "rest" and smile >= 9:
             model.mouth.draw(c, 14 * turn, 0)
         else:
-            with joint(c, x + 14 * turn, y + {"father":111,"godfather":104,"adult":82}.get(name,75)):
+            with joint(c, x + 14 * turn, y + {"father":111,"godfather":104,"adult":82,"friend":77}.get(name,75)):
                 lips(c, kind, smile, dad)
