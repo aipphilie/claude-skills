@@ -1,5 +1,11 @@
 # Я вернулся в 2007-й
 
+## Серия 3 «Галочка» · 2 минуты 26,8 секунды
+
+[Для телефона](episodes/S01E03/mobile.mp4) · [Мастер](episodes/S01E03/S01E03.mp4) · [В прошлых сериях](episodes/S01E03/recap.mp4) · [Обложка с друзьями](episodes/S01E03/friends.jpg) · [Обложка с уликой](episodes/S01E03/mystery.jpg) · [Звонок](episodes/S01E03/door.jpg) · [Подпись Reels](episodes/S01E03/instagram.txt) · [Сценарий и сборка](episodes/S01E03/WORKSHEET.md)
+
+Сборка из корня репозитория на CPU командой `./BACK_TO_2007/episodes/S01E03/build.sh`. Сохранены дубли, разметка, музыка в коде и два новых фона. Озвучка ElevenLabs Free для некоммерческого использования с атрибуцией.
+
 ## Серия 2 «Второй ключ» · второй монтаж · 2 минуты 58,5 секунды
 
 [Для телефона](episodes/S01E02/mobile.mp4) · [Мастер](episodes/S01E02/S01E02.mp4) · [Звонок в темноте](episodes/S01E02/mystery.jpg) · [Кто за дверью?](episodes/S01E02/door.jpg) · [Мы же друзья](episodes/S01E02/friends.jpg) · [Подпись Reels](episodes/S01E02/instagram.txt) · [Сборка и сценарий](episodes/S01E02/WORKSHEET.md)

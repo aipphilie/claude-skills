@@ -1,6 +1,7 @@
 """The second key. Shot clock, rigs, props and compositing at 30 fps."""
 
 from pathlib import Path
+from functools import lru_cache
 from bisect import bisect_right
 from math import sin, pi, cos
 import json
@@ -30,7 +31,13 @@ from acting import table
 
 ROOT = Path("episodes/S01E02")
 scenes = json.loads((ROOT / "timeline.json").read_text())
-subs = json.loads(Path("work/e2/subs.json").read_text())
+
+
+@lru_cache(None)
+def subtitles():
+    return json.loads(Path("work/e2/subs.json").read_text())
+
+
 starts = [s["start"] for s in scenes]
 N = scenes[-1]["end"]
 school = skia.Image.open(str(ROOT / "art/school.png"))
@@ -206,13 +213,14 @@ def actor(c, n, k, f, t, m, prop="", z=2.54, x=515, y=725):
             "sheet": (82, 218),
             "point": (55, 232),
             "offer": (28, 249),
+            "fist": (28, 249),
             "hand": (109, 251),
         }.get(prop, (140, 425))
         rx = 153 + (X - 153) * lift
         ry = 393 + (Y - 393) * lift + 3 * sin(f * 0.13)
         if prop == "point":
             ry -= 26 * beat
-        if prop == "offer":
+        if prop in ("offer", "fist"):
             rx -= 91 * ease(t * 1.6)
         if prop == "phone":
             rx += 6 * sin(t * 6)
@@ -231,6 +239,12 @@ def actor(c, n, k, f, t, m, prop="", z=2.54, x=515, y=725):
             elif prop == "keys":
                 with joint(c, 0, 0, 0, 0.75):
                     grip(c, 0, 0, 0, lambda: keyring(c, 23 * sin(13 * t) * (1 - t)))
+            elif prop == "fist":
+                with joint(c, 0, -27, -25):
+                    box(c, -39, -39, 78, 76, SKIN, 22, 5)
+                    for i in range(4):
+                        box(c, -40 + 19 * i, -45 + abs(i - 1) * 4, 20, 45, SKIN, 9, 3)
+                    box(c, -19, -11, 58, 24, SKIN, 11, 4)
             elif prop in ("hand", "offer"):
                 palm(c, 0, 0, -30 - 32 * beat, SKIN, 0.3)
             elif prop == "point":
@@ -967,7 +981,7 @@ def draw(c, n):
     split = (shot["id"] == "radio" and t > 0.57) or (
         shot["id"] == "silence" and t < 0.56
     )
-    for a, b, sub in subs:
+    for a, b, sub in subtitles():
         if a <= n < b:
             lines = sub.splitlines()
             size = min(
