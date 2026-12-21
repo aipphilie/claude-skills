@@ -86,7 +86,7 @@ def mix(tracks, output, frames):
     subprocess.run(cmd + ["-filter_complex", ";".join(filters), "-ac", "2", str(output)], check=True)
 
 
-def render(draw, audio, output, frames=540, title="Сокровище · Проба озвучки · ElevenLabs", threads=1):
+def render(draw, audio, output, frames=540, title="Сокровище · Проба озвучки · ElevenLabs", threads=1, crf=16):
     """Stream rasterized Skia frames into a software H.264 encoder."""
     surface = skia.Surface(WIDTH, HEIGHT)
     canvas = surface.getCanvas()
@@ -114,7 +114,7 @@ def render(draw, audio, output, frames=540, title="Сокровище · Про�
         "-preset",
         "veryfast",
         "-crf",
-        "16",
+        str(crf),
         "-pix_fmt",
         "yuv420p",
         "-c:a",

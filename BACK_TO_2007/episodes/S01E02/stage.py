@@ -5,6 +5,7 @@ from bisect import bisect_right
 from math import sin, pi, cos
 import json
 import skia
+import acting, direct
 from actors import arm, palm, cheek
 from faces import P, face, models
 from layers import Model
@@ -128,8 +129,10 @@ def actor(c, n, k, f, t, m, prop="", z=2.54, x=515, y=725):
     down = k in "home proof test same second paper book count flinch pocket".split()
     beat = ease((t - 0.04) / 0.19) - ease((t - 0.43) / 0.28)
     lift = ease((t - 0.02) / 0.37)
-    if k in ("line", "radio", "silence"):
+    if k in ("line", "radio", "silence", "hold", "caller", "threat", "lie"):
         lift = 1
+    if k == "hold":
+        lift = 1 - ease((t - 0.66) / 0.32)
     if k == "click":
         lift = 1 - ease((t - 0.16) / 0.52)
     shift = ease((f - 7) / 11)
@@ -142,11 +145,30 @@ def actor(c, n, k, f, t, m, prop="", z=2.54, x=515, y=725):
     )
     look = (side * (1 + 11 * eyeShift) * (1 - gaze), (-7 if alarm else 2) + gaze * 15)
     lid = blink(f, [14 if sad else 35, 91, 153])
+    if k in ("lie", "threat", "caller", "beg", "again", "concern", "mirror", "window2"):
+        sad = True
+        if k in ("lie", "threat", "caller"):
+            look = (
+                -13 + 22 * ease((t - 0.45) / 0.06),
+                -7 + 10 * ease((t - 0.7) / 0.24),
+            )
+        if k == "lie":
+            lid = max(lid, ease((t - 0.08) / 0.12) - ease((t - 0.36) / 0.11))
+    if k in ("snap", "startle", "hold", "hello", "threat"):
+        alarm = True
+    if k in ("stay", "joke", "note"):
+        happy = True
     if k == "relief":
         lid = max(lid, beat)
     tilt = side * (shift * (8 if sad else -6) + beat * (5 if happy else 2))
     by = 2 * sin(0.08 * f) + (-10 if alarm else 6) * beat
-    if k in ("race", "relief"):
+    if k == "snap":
+        by -= 23 * beat
+        tilt -= 13 * beat
+    if k == "threat":
+        by += 9 * shift
+        tilt = 3 - 9 * shift
+    if k in ("race", "relief", "joke"):
         by += 6 * sin(t * 23) * beat
     with joint(c, x, y, 0, z):
         with joint(c, 0, by):
@@ -171,7 +193,7 @@ def actor(c, n, k, f, t, m, prop="", z=2.54, x=515, y=725):
                 (12 if sad else -7 if alarm else 4) * shift,
                 m,
                 12 if happy else -7 if sad else 0,
-                0.46 * beat if k == "pocket" else 0,
+                0.46 * beat if k == "pocket" else 0.85 * ease(t) if k == "again" else 0,
                 sin(7 * t),
             )
         X, Y = {
@@ -346,7 +368,7 @@ def prop_pass(c, k, t):
             palm(c, 0, 0, 0, SKIN, 0.45)
 
 
-def phone(c, t):
+def phone(c, t, ringing=False):
     wood(c)
     with joint(c, 523, 864, -9, 1.43):
         box(c, -280, -293, 560, 646, "8b2c29", 50, 10)
@@ -360,6 +382,8 @@ def phone(c, t):
             text(c, v, x, y + 19, 55, NAVY)
         with joint(c, 30, -228 - 643 * ease(t * 4), 90, 1.62):
             handset(c)
+        if ringing:
+            return
         pos = min(3, t * 5)
         x = [-141, 0, 141, 0]
         y = [-112, -8, 96, 200]
@@ -474,7 +498,7 @@ def compose(c, k, f, t, m):
             text(c, "Подпись родителей", 0, 110, 32, NAVY)
             signature(c, 0, 202, 1.25)
         return
-    loc = 4 if i < 13 else 5 if i < 29 else 7
+    loc = 4 if i < ids.index("school") else 5 if i < ids.index("mirror") else 7
     if k == "radio":
         loc = 1
     setting(c, loc, t)
@@ -540,12 +564,409 @@ def compose(c, k, f, t, m):
 ids = [s["id"] for s in scenes]
 
 
+night = skia.Image.open(str(ROOT / "art/night.png"))
+
+
+def exterior(c, t, f, near=False):
+    # The window is a matte. Father and snow move on separate depth planes.
+    scale = 1.168 + (0.55 + 0.16 * ease(t) if near else 0.095 * (1 - t))
+    with joint(c, 540, 929, 0, scale, pivot=(380 if near else 470, 816)):
+        c.drawImage(night, 0, 0, linear)
+        c.save()
+        c.clipRect(skia.Rect.MakeLTRB(232, 614, 562, 997))
+        layer = skia.Paint(Alphaf=0.84)
+        layer.setColorFilter(skia.ColorFilters.Blend(0xFF352637, skia.BlendMode.kSrcIn))
+        c.saveLayer(None, layer)
+        x = 397 if near else 166 + 231 * ease(t * 1.6)
+        actor(c, "father", "end", f, t, "rest", "", 0.83, x, 805 + 3 * sin(0.16 * f))
+        c.restore()
+        c.restore()
+    for j in range(55):
+        Pen(c).oval(
+            (j * 321 - f * (1 + j % 4) * 0.43) % 1080,
+            (j * 199 + f * (2 + j % 5)) % 1920,
+            2 + j % 3,
+            2 + j % 3,
+            "e4ebf3",
+        )
+
+
+def two(c, k, f, t, m, loc=5, left=True):
+    setting(c, loc, t)
+    pal = "friend" if loc == 5 else "father"
+    actor(
+        c,
+        pal,
+        k if not left else "desk" if loc == 5 else "home",
+        f,
+        t,
+        "rest" if left else m,
+        "bun" if loc == 5 and k == "food" else "",
+        1.78,
+        805,
+        792,
+    )
+    actor(
+        c,
+        "hero",
+        k if left else "snack",
+        f,
+        t,
+        m if left else "rest",
+        "game" if k == "deal" else "",
+        1.77,
+        250,
+        861,
+    )
+    table(c, 1475)
+
+
+def portrait(c, n, k, f, t, m, loc, prop="", z=2.7, x=514, y=737):
+    setting(c, loc, t)
+    actor(c, n, k, f, t, m, prop, z, x, y)
+    if z < 3:
+        table(c, min(1572, y + z * 381))
+
+
+def phone_cut(c, k, f, t, m):
+    # Alternating shot / reverse shot, with a simultaneous silent reaction.
+    if k == "radio" and t < 0.24:
+        portrait(c, "father", "silence", f + 45, t, "rest", 4, "phone", 2.92, 413)
+    elif k == "radio" and t > 0.57 or k == "silence" and t < 0.56:
+        for i, (who, loc) in enumerate([("godfather", 1), ("father", 4)]):
+            active = (k == "radio") == (i == 0)
+            c.save()
+            c.clipRect(skia.Rect.MakeXYWH(0, 932 * i, 1080, 932 + 56 * i))
+            with joint(c, 0, 932 * i - 255):
+                portrait(
+                    c,
+                    who,
+                    k if active else "line",
+                    f,
+                    t,
+                    m if active else "rest",
+                    loc,
+                    "phone",
+                    2.29,
+                    410 + 95 * i,
+                    712,
+                )
+            c.restore()
+        box(c, 0, 920, 1080, 19, NAVY)
+        box(c, 0, 927, 1080, 4, GOLD)
+    elif k == "hold" and t > 0.66:
+        phone(c, (1 - t) * 0.78, True)
+    else:
+        portrait(
+            c,
+            "godfather" if k == "radio" else "father",
+            k,
+            f,
+            t,
+            m,
+            1 if k == "radio" else 4,
+            "phone",
+            2.6 + 0.26 * t,
+            432,
+        )
+
+
+hall = skia.Image.open(str(ROOT / "art/hall.png"))
+
+
+def entrance(c, f, early):
+    # Three marks are visible even with the phone muted.
+    intervals = (
+        [(66, 73), (79, 86), (96, 116)] if early else [(8, 15), (22, 29), (39, 65)]
+    )
+    active = any(a <= f < b for a, b in intervals)
+    n = f - 53 if early else f
+    if not early and f >= 66 and f < 107:
+        setting(c, 7, 0.75)
+        actor(
+            c,
+            "father",
+            "silence",
+            f - 65,
+            0.22 + 0.004 * (f - 66),
+            "rest",
+            "",
+            1.78,
+            802,
+            769,
+        )
+        actor(
+            c,
+            "hero",
+            "threat",
+            f - 65,
+            0.28 + 0.005 * (f - 66),
+            "rest",
+            "phone",
+            1.89,
+            233,
+            846,
+        )
+        table(c, 1456)
+        return
+    if not early and f >= 107:
+        u = ease((f - 107) / 38)
+        with joint(c, 540, 1017, 0, 2.3 + u, pivot=(523, 1218)):
+            c.drawImage(hall, 0, 0, linear)
+            for x in [449, 579]:
+                path = skia.Path().addOval(
+                    skia.Rect.MakeXYWH(x - 152 * (1 - u), 1262, 96, 22)
+                )
+                c.drawPath(
+                    path,
+                    skia.Paint(
+                        Color=0xEE211425,
+                        AntiAlias=True,
+                        MaskFilter=skia.MaskFilter.MakeBlur(
+                            skia.BlurStyle.kNormal_BlurStyle, 4
+                        ),
+                    ),
+                )
+        c.drawColor((int(255 * ease((f - 137) / 8)) << 24) | 0x0A1020)
+        return
+    zoom = 2.0 + 0.12 * ease(n / 68) if early else 1.31 + 0.13 * ease(n / 65)
+    with joint(
+        c,
+        540 + int(active) * sin(f * 2) * 3,
+        951,
+        0,
+        zoom,
+        pivot=((298 if early else 437), (480 if early else 731)),
+    ):
+        c.drawImage(hall, 0, 0, linear)
+        if active:
+            for j in range(3):
+                c.drawArc(
+                    skia.Rect.MakeXYWH(
+                        111 - j * 13, 373 - j * 12, 116 + j * 26, 139 + j * 24
+                    ),
+                    -46,
+                    82,
+                    False,
+                    paint(GOLD, 3),
+                )
+    if early:
+        c.drawColor(0x32FFAD38)
+    for j, (a, b) in enumerate(intervals):
+        x = [313, 430, 547][j]
+        box(
+            c,
+            x,
+            1153,
+            90 if j != 2 else 220,
+            32,
+            GOLD if f >= a else "706057",
+            16,
+            5,
+            NAVY,
+        )
+    if not early:
+        if f >= 8:
+            text(
+                c,
+                "ДВА КОРОТКИХ" if f < 39 else "ОДИН ДЛИННЫЙ",
+                530,
+                1293,
+                56,
+                IVORY,
+                10,
+            )
+
+
+def recut(c, k, f, t, m):
+    if k == "secret":
+        if f < 52:
+            portrait(c, "father", "bike", f, t, m, 4, "point", 2.52 + 0.2 * t)
+        elif f < 117:
+            entrance(c, f, True)
+        else:
+            two(c, "bike", f - 110, t, m, 4, False)
+        return
+    if k == "bell":
+        entrance(c, f, False)
+        return
+    if k.startswith("prev_"):
+        if k == "prev_loss":
+            if f < 33:
+                direct.compose(c, "loss", f, t, "rest")
+            else:
+                acting.draw(c, 462 + f - 33)
+        elif k == "prev_pass":
+            road(c, 0.22 + 0.61 * t, t < 0.43)
+        else:
+            direct.compose(c, "keys", f, 0.2 + 0.65 * t, m)
+        box(c, 182, 168, 716, 82, NAVY, 16)
+        text(c, "В ПРОШЛОЙ СЕРИИ", 540, 226, 52, GOLD)
+        return
+    if k == "theft":
+        if t < 0.73:
+            portrait(c, "hero", k, f, t, m, 4, "point", 2.77 + 0.34 * t)
+        else:
+            two(c, k, f, t, m, 4)
+        return
+    if k == "spare" and t > 0.5:
+        with joint(c, 527, 850, 0, 1.67, pivot=(750, 1232)):
+            portrait(c, "father", k, f, t, m, 4, "keys")
+        return
+    if k == "dial":
+        phone(c, t)
+        return
+    if k == "line" and t < 0.29:
+        portrait(c, "hero", "face", f + 4, t, "rest", 4, z=3.14)
+        return
+    if k in ("line", "radio", "silence", "hold"):
+        phone_cut(c, k, f, t, m)
+        return
+    if k == "book" and t > 0.42:
+        if t < 0.74:
+            direct.prop_shot(c, "missing", 0.28 + 0.68 * (t - 0.42) / 0.32)
+            c.drawColor(0x48212A4E)
+            badge(c, "2026 год")
+        else:
+            writing(c, (t - 0.74) / 0.26)
+        return
+    if k == "bike" and t > 0.53:
+        setting(c, 6, t)
+        badge(c, "Вчера  •  11 ноября")
+        return
+    if k == "beg":
+        if t < 0.28:
+            two(c, k, f, t, m, 4)
+        else:
+            portrait(c, "hero", k, f, t, m, 4, "hand", 2.9 + 0.38 * ease(t), 476)
+        return
+    if k == "concern":
+        portrait(c, "father", k, f, t, m, 4, z=2.72 + 0.35 * t)
+        return
+    if k == "again":
+        if t < 0.56:
+            portrait(c, "hero", k, f, t, "rest", 4, z=3.34 + 0.42 * ease(t))
+        else:
+            acting.draw(c, 485 + int(50 * (t - 0.56) / 0.44))
+            c.drawColor(0x36EB9433)
+        return
+    if k == "promise" and t > 0.53:
+        two(c, k, f, t, m, 4, False)
+        return
+    if k == "desk" and t < 0.35:
+        portrait(c, "hero", "face", f, t, "rest", 5, z=2.95)
+        return
+    if k == "food" and t > 0.42:
+        two(c, k, f, t, m, 5, False)
+        return
+    if k == "deal" and t < 0.44:
+        two(c, k, f, t, m)
+        return
+    if k == "echo":
+        setting(c, 0, t)
+        debt(c, 0.6)
+        with joint(c, 489, 1118, -3, 1.44):
+            signature(c, 0, 0, ease(t * 2))
+        c.drawColor(0x55452D46)
+        badge(c, "2026 год")
+        return
+    if k in ("snap", "startle", "stay", "joke", "note"):
+        left = k in ("snap", "stay", "note")
+        if (
+            (k == "snap" and t > 0.63)
+            or (k == "stay" and 0.39 < t < 0.7)
+            or (k == "joke" and t < 0.55)
+            or (k == "note" and t > 0.61)
+        ):
+            two(c, k, f, t, "rest" if k == "note" else m, 5, left)
+        elif k == "joke" and t > 0.81:
+            direct.cabin(c, 0.52)
+            direct.prop_shot(c, "lights", 0.48 + 0.2 * (t - 0.81) / 0.19)
+        elif k == "note" and t < 0.32:
+            portrait(c, "friend", "joke", f, t, "rest", 5, z=2.88)
+        else:
+            z = 3.31 - 0.53 * t if k in ("snap", "startle") else 2.55 + 0.45 * t
+            portrait(
+                c,
+                "hero" if left else "friend",
+                k,
+                f,
+                t,
+                "rest" if k == "note" else m,
+                5,
+                {
+                    "snap": "hand",
+                    "startle": "offer",
+                    "stay": "hand",
+                    "joke": "point",
+                }.get(k, ""),
+                z,
+            )
+        return
+    if k == "mirror":
+        if t < 0.38:
+            setting(c, 3, t)
+            c.drawColor(0x99142245)
+            badge(c, "Вечер  •  12 ноября")
+        elif t < 0.76:
+            portrait(c, "father", "home", f, t, "rest", 7, "sheet", 2.36)
+        else:
+            portrait(c, "father", "mirror", f, t, "rest", 7, z=3.43)
+        return
+    if k == "paper" and 0.18 < t < 0.47:
+        setting(c, 6, t)
+        return
+    if k == "fuel" and t > 0.69:
+        portrait(c, "hero", "same", f, t, "rest", 7, z=3.18)
+        return
+    if k == "same" and t < 0.6:
+        portrait(c, "hero", k, f, t, m, 7, z=3.1)
+        return
+    if k == "reveal":
+        slips(c, k, t)
+        text(c, "СЕГОДНЯ 12 НОЯБРЯ", 540, 292, 52, GOLD, 12)
+        return
+    if k == "window2":
+        if t < 0.62:
+            exterior(c, t / 0.62, f)
+        else:
+            with joint(c, 540 + 6 * sin(2 * f), 938, 0, 1.04, pivot=(540, 930)):
+                phone(c, 0, True)
+                c.drawColor(0x45392448)
+        return
+    if k in ("hello", "caller", "lie", "threat"):
+        if k == "threat" and t > 0.43:
+            exterior(c, (t - 0.43) / 0.57, f, True)
+
+        elif k == "caller" and 0.44 < t < 0.76:
+            slips(c, "end", t)
+        else:
+            z = {"hello": 2.53, "caller": 2.68, "lie": 2.79, "threat": 3.38}[k]
+            portrait(
+                c,
+                "hero",
+                k,
+                f,
+                t,
+                "rest" if k in ("caller", "threat") else m,
+                7,
+                "phone",
+                z + 0.17 * t,
+                401,
+            )
+        return
+    compose(c, k, f, t, m)
+
+
 def draw(c, n):
     shot = scenes[bisect_right(starts, n) - 1]
     f = n - shot["start"]
     t = f / (shot["end"] - shot["start"] - 1)
     shape = shot["mouth"][f] if f < len(shot["mouth"]) else "rest"
-    compose(c, shot["id"], f, t, shape)
+    recut(c, shot["id"], f, t, shape)
+    split = (shot["id"] == "radio" and t > 0.57) or (
+        shot["id"] == "silence" and t < 0.56
+    )
     for a, b, sub in subs:
         if a <= n < b:
             lines = sub.splitlines()
@@ -557,7 +978,8 @@ def draw(c, n):
                     c,
                     line,
                     513,
-                    1482 - 76 * (len(lines) - 1 - j),
+                    (948 + 38 * (len(lines) - 1) if split else 1482)
+                    - 76 * (len(lines) - 1 - j),
                     size,
                     IVORY if j == 0 else GOLD,
                     13,
@@ -572,7 +994,7 @@ N = scenes[-1]["end"]
 def sheet(fraction=0.55):
     from PIL import Image
 
-    out = Image.new("RGB", (1800, 1280))
+    out = Image.new("RGB", (1800, 320 * ((len(scenes) + 9) // 10)))
     for j, s in enumerate(scenes):
         frame = skia.Surface(180, 320)
         c = frame.getCanvas()

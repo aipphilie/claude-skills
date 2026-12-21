@@ -1,10 +1,12 @@
 # Я вернулся в 2007-й
 
-## Серия 2 «Второй ключ» · 2 минуты 12,9 секунды
+## Серия 2 «Второй ключ» · второй монтаж · 2 минуты 58,5 секунды
 
-[Для телефона](episodes/S01E02/mobile.mp4) · [Мастер](episodes/S01E02/S01E02.mp4) · [Отец у телефона](episodes/S01E02/mystery.jpg) · [Второй шанс](episodes/S01E02/friends.jpg) · [Подпись Reels](episodes/S01E02/instagram.txt) · [Сборка и сценарий](episodes/S01E02/WORKSHEET.md)
+[Для телефона](episodes/S01E02/mobile.mp4) · [Мастер](episodes/S01E02/S01E02.mp4) · [Звонок в темноте](episodes/S01E02/mystery.jpg) · [Кто за дверью?](episodes/S01E02/door.jpg) · [Мы же друзья](episodes/S01E02/friends.jpg) · [Подпись Reels](episodes/S01E02/instagram.txt) · [Сборка и сценарий](episodes/S01E02/WORKSHEET.md)
 
 Из корня репозитория запустите `./BACK_TO_2007/episodes/S01E02/build.sh`. Сборка использует общие модули и материалы серии 1. Локальные промежуточные файлы первой серии не нужны. У обеих версий вшитые субтитры и синтетическая озвучка ElevenLabs Free для некоммерческого использования с атрибуцией.
+
+[Сравнить с первой версией серии 2](https://github.com/aipphilie/claude-skills/tree/5e98ee1106cd30b04cbbde69960b772c67c2b2e7/BACK_TO_2007/episodes/S01E02)
 
 ## Серия 1 «93 дня» · 2 минуты 36,7 секунды
 

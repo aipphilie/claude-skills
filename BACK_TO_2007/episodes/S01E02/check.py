@@ -8,11 +8,26 @@ d = Path("episodes/S01E02")
 timeline = json.loads((d / "timeline.json").read_text())
 N = timeline[-1]["end"]
 assert all(a["end"] == b["start"] for a, b in zip(timeline, timeline[1:]))
+# The recap is restricted to delivered episode-one takes. Later lines belong to episode two.
+rows = [line.split("|") for line in (d / "script.txt").read_text().splitlines()]
+assert [r[0] for r in rows] == [shot["id"] for shot in timeline]
+assert 90 * 30 <= N <= 180 * 30
+assert timeline[0]["start"] == 0
+assert all(row[0].startswith("prev_") == (i < 3) for i, row in enumerate(rows))
+for (key, who, tag, phrase), shot in zip(rows, timeline):
+    if who == "SFX":
+        assert set(shot["mouth"]) == {"rest"}
+        continue
+    source = d.parent / "S01E01" if key.startswith("prev_") else d
+    stem = source / "takes" / key.removeprefix("prev_")
+    recorded = json.loads(stem.with_suffix(".json").read_text())
+    assert "".join(recorded["characters"]).split("]")[-1].strip() == phrase, key
+    assert len(shot["mouth"]) <= shot["end"] - shot["start"]
 prev = 0
 for start, end, line in json.loads(Path("work/e2/subs.json").read_text()):
     assert prev <= start < end <= N and line.strip(), line
     prev = end
-for pic in ("friends.jpg", "mystery.jpg"):
+for pic in ("friends.jpg", "mystery.jpg", "door.jpg"):
     with Image.open(d / pic) as img:
         assert img.size == (1080, 1920)
         img.verify()
@@ -53,6 +68,7 @@ with zipfile.ZipFile(archive, "w") as bundle:
         "S01E02.mp4",
         "mobile.mp4",
         "friends.jpg",
+        "door.jpg",
         "mystery.jpg",
         "instagram.txt",
         "S01E02.srt",
@@ -66,6 +82,7 @@ with zipfile.ZipFile("work/e2/Phone.zip", "w") as small:
     for name in [
         "mobile.mp4",
         "friends.jpg",
+        "door.jpg",
         "mystery.jpg",
         "instagram.txt",
         "S01E02.srt",
