@@ -4,217 +4,127 @@
   "cues": [
     {
       "start": 0,
-      "end": 2700,
+      "end": 6400,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 6400,
+      "end": 19200,
+      "mouth": "A",
+      "phone": ""
+    },
+    {
+      "start": 19200,
+      "end": 25600,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 25600,
+      "end": 49600,
       "mouth": "rest",
       "phone": ""
     },
     {
-      "start": 2700,
-      "end": 4639,
-      "mouth": "MBP",
-      "phone": "p"
-    },
-    {
-      "start": 4639,
-      "end": 9485,
+      "start": 49600,
+      "end": 65600,
       "mouth": "A",
-      "phone": "ˈ"
+      "phone": ""
     },
     {
-      "start": 9485,
-      "end": 11908,
-      "mouth": "A",
-      "phone": "ɑ"
-    },
-    {
-      "start": 11908,
-      "end": 19423,
-      "mouth": "MBP",
-      "phone": "p"
-    },
-    {
-      "start": 19423,
-      "end": 48663,
+      "start": 65600,
+      "end": 92800,
       "mouth": "rest",
       "phone": ""
     },
     {
-      "start": 48663,
-      "end": 51571,
-      "mouth": "A",
-      "phone": "a"
-    },
-    {
-      "start": 51571,
-      "end": 53994,
-      "mouth": "rest",
-      "phone": " "
-    },
-    {
-      "start": 53994,
-      "end": 57386,
+      "start": 92800,
+      "end": 97600,
       "mouth": "MBP",
-      "phone": "m"
+      "phone": ""
     },
     {
-      "start": 57386,
-      "end": 60778,
+      "start": 97600,
+      "end": 102400,
       "mouth": "O",
-      "phone": "ˈ"
+      "phone": ""
     },
     {
-      "start": 60778,
-      "end": 63686,
-      "mouth": "O",
-      "phone": "o"
-    },
-    {
-      "start": 63686,
-      "end": 67078,
+      "start": 102400,
+      "end": 105600,
       "mouth": "SH",
-      "phone": "ʒ"
+      "phone": ""
     },
     {
-      "start": 67078,
-      "end": 69016,
+      "start": 105600,
+      "end": 108800,
       "mouth": "C",
-      "phone": "n"
+      "phone": ""
     },
     {
-      "start": 69016,
-      "end": 70955,
+      "start": 108800,
+      "end": 113600,
       "mouth": "A",
-      "phone": "ʌ"
+      "phone": ""
     },
     {
-      "start": 70955,
-      "end": 71924,
-      "mouth": "rest",
-      "phone": " "
-    },
-    {
-      "start": 71924,
-      "end": 74347,
+      "start": 113600,
+      "end": 116800,
       "mouth": "C",
-      "phone": "ˈ"
+      "phone": ""
     },
     {
-      "start": 74347,
-      "end": 76285,
-      "mouth": "C",
-      "phone": "j"
-    },
-    {
-      "start": 76285,
-      "end": 79193,
-      "mouth": "A",
-      "phone": "a"
-    },
-    {
-      "start": 79193,
-      "end": 80162,
-      "mouth": "rest",
-      "phone": " "
-    },
-    {
-      "start": 80162,
-      "end": 82101,
-      "mouth": "SH",
-      "phone": "t"
-    },
-    {
-      "start": 82101,
-      "end": 84039,
-      "mouth": "SH",
-      "phone": "ʲ"
-    },
-    {
-      "start": 84039,
-      "end": 86462,
+      "start": 116800,
+      "end": 121600,
       "mouth": "E",
-      "phone": "i"
+      "phone": ""
     },
     {
-      "start": 86462,
-      "end": 89370,
+      "start": 121600,
+      "end": 124800,
       "mouth": "MBP",
-      "phone": "b"
+      "phone": ""
     },
     {
-      "start": 89370,
-      "end": 91308,
+      "start": 124800,
+      "end": 132800,
+      "mouth": "A",
+      "phone": ""
+    },
+    {
+      "start": 132800,
+      "end": 136000,
       "mouth": "MBP",
-      "phone": "ʲ"
+      "phone": ""
     },
     {
-      "start": 91308,
-      "end": 93246,
-      "mouth": "A",
-      "phone": "ˈ"
-    },
-    {
-      "start": 93246,
-      "end": 95669,
-      "mouth": "A",
-      "phone": "ɑ"
-    },
-    {
-      "start": 95669,
-      "end": 98577,
-      "mouth": "rest",
-      "phone": " "
-    },
-    {
-      "start": 98577,
-      "end": 100515,
-      "mouth": "A",
-      "phone": "ʌ"
-    },
-    {
-      "start": 100515,
-      "end": 103423,
-      "mouth": "MBP",
-      "phone": "b"
-    },
-    {
-      "start": 103423,
-      "end": 106815,
+      "start": 136000,
+      "end": 139200,
       "mouth": "C",
-      "phone": "n"
+      "phone": ""
     },
     {
-      "start": 106815,
-      "end": 110207,
-      "mouth": "C",
-      "phone": "ʲ"
-    },
-    {
-      "start": 110207,
-      "end": 112630,
+      "start": 139200,
+      "end": 142400,
       "mouth": "E",
-      "phone": "i"
+      "phone": ""
     },
     {
-      "start": 112630,
-      "end": 116507,
+      "start": 142400,
+      "end": 145600,
       "mouth": "MBP",
-      "phone": "m"
+      "phone": ""
     },
     {
-      "start": 116507,
-      "end": 120869,
+      "start": 145600,
+      "end": 153600,
       "mouth": "U",
-      "phone": "ˈ"
+      "phone": ""
     },
     {
-      "start": 120869,
-      "end": 127899,
-      "mouth": "U",
-      "phone": "u"
-    },
-    {
-      "start": 127899,
-      "end": 131399,
+      "start": 153600,
+      "end": 157991,
       "mouth": "rest",
       "phone": ""
     }

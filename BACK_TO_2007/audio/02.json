@@ -4,159 +4,117 @@
   "cues": [
     {
       "start": 0,
-      "end": 2700,
+      "end": 8394,
       "mouth": "rest",
       "phone": ""
     },
     {
-      "start": 2700,
-      "end": 9511,
-      "mouth": "C",
-      "phone": "ˈ"
-    },
-    {
-      "start": 9511,
-      "end": 11369,
-      "mouth": "C",
-      "phone": "j"
-    },
-    {
-      "start": 11369,
-      "end": 14465,
-      "mouth": "A",
-      "phone": "a"
-    },
-    {
-      "start": 14465,
-      "end": 16322,
+      "start": 8394,
+      "end": 9701,
       "mouth": "rest",
       "phone": " "
     },
     {
-      "start": 16322,
-      "end": 17561,
+      "start": 9701,
+      "end": 11058,
       "mouth": "A",
-      "phone": "ʌ"
+      "phone": "Я"
     },
     {
-      "start": 17561,
-      "end": 20037,
-      "mouth": "MBP",
-      "phone": "p"
-    },
-    {
-      "start": 20037,
-      "end": 21895,
-      "mouth": "MBP",
-      "phone": "ʲ"
-    },
-    {
-      "start": 21895,
-      "end": 24372,
-      "mouth": "A",
-      "phone": "ˈ"
-    },
-    {
-      "start": 24372,
-      "end": 25610,
-      "mouth": "A",
-      "phone": "ɑ"
-    },
-    {
-      "start": 25610,
-      "end": 26849,
-      "mouth": "SH",
-      "phone": "t"
-    },
-    {
-      "start": 26849,
-      "end": 28087,
-      "mouth": "SH",
-      "phone": "ʲ"
-    },
-    {
-      "start": 28087,
-      "end": 29325,
+      "start": 11058,
+      "end": 15079,
       "mouth": "rest",
       "phone": " "
     },
     {
-      "start": 29325,
-      "end": 30564,
+      "start": 15079,
+      "end": 19099,
+      "mouth": "O",
+      "phone": "о"
+    },
+    {
+      "start": 19099,
+      "end": 23120,
+      "mouth": "MBP",
+      "phone": "п"
+    },
+    {
+      "start": 23120,
+      "end": 25784,
+      "mouth": "A",
+      "phone": "я"
+    },
+    {
+      "start": 25784,
+      "end": 31162,
+      "mouth": "C",
+      "phone": "т"
+    },
+    {
+      "start": 31162,
+      "end": 33173,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 33173,
+      "end": 35183,
       "mouth": "FV",
-      "phone": "f"
+      "phone": "в"
     },
     {
-      "start": 30564,
-      "end": 32421,
+      "start": 35183,
+      "end": 37194,
       "mouth": "rest",
       "phone": " "
     },
     {
-      "start": 32421,
-      "end": 33660,
+      "start": 37194,
+      "end": 39204,
       "mouth": "C",
-      "phone": "s"
+      "phone": "с"
     },
     {
-      "start": 33660,
-      "end": 34898,
+      "start": 39204,
+      "end": 41868,
       "mouth": "MBP",
-      "phone": "m"
+      "phone": "м"
     },
     {
-      "start": 34898,
-      "end": 37994,
-      "mouth": "MBP",
-      "phone": "ʲ"
-    },
-    {
-      "start": 37994,
-      "end": 40471,
+      "start": 41868,
+      "end": 44582,
       "mouth": "E",
-      "phone": "i"
+      "phone": "е"
     },
     {
-      "start": 40471,
-      "end": 44186,
-      "mouth": "SH",
-      "phone": "t"
-    },
-    {
-      "start": 44186,
-      "end": 47282,
-      "mouth": "A",
-      "phone": "ˈ"
-    },
-    {
-      "start": 47282,
-      "end": 51616,
-      "mouth": "A",
-      "phone": "ɑ"
-    },
-    {
-      "start": 51616,
-      "end": 54093,
+      "start": 44582,
+      "end": 47246,
       "mouth": "C",
-      "phone": "n"
+      "phone": "т"
     },
     {
-      "start": 54093,
-      "end": 61524,
+      "start": 47246,
+      "end": 52624,
+      "mouth": "A",
+      "phone": "а"
+    },
+    {
+      "start": 52624,
+      "end": 57952,
       "mouth": "C",
-      "phone": "ʲ"
+      "phone": "н"
     },
     {
-      "start": 61524,
-      "end": 70654,
+      "start": 57952,
+      "end": 63330,
       "mouth": "E",
-      "phone": "i"
+      "phone": "е"
     },
     {
-      "start": 70654,
-      "end": 74154,
+      "start": 63330,
+      "end": 75895,
       "mouth": "rest",
-      "phone": ""
+      "phone": "?"
     }
   ]
 }

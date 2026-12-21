@@ -21,7 +21,7 @@ assert picture["avg_frame_rate"] == "30/1" and int(picture["nb_read_frames"]) ==
 assert audio["codec_name"] == "aac" and audio["sample_rate"] == "48000"
 assert float(picture["duration"]) == float(audio["duration"]) == 18
 
-assert [speech(f) for f in [306, 309, 314, 323]] == ["MBP", "A", "MBP", "rest"]
+assert [speech(f) for f in [306, 309, 317, 323]] == ["MBP", "A", "MBP", "rest"]
 assert all(speech(f) == "rest" for f in range(180, 300))
 srt = Path("out/ACTING_18s.srt").read_text()
 for line in scene["lines"]:

@@ -21,11 +21,6 @@ bg = skia.Image.open("art/kitchen.png")
 
 
 def speech(f):
-    # Hold both bilabial closures across output frame boundaries.
-    if 304 <= f < 308 or 312 <= f < 317:
-        return "MBP"
-    if 308 <= f < 312:
-        return "A"
     for d in lines.values():
         shape = d.mouth(f + 0.5)
         if shape != "rest":
