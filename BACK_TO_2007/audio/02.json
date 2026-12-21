@@ -1,0 +1,120 @@
+{
+  "text": "Я опять в сметане?",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 8394,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 8394,
+      "end": 9701,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 9701,
+      "end": 11058,
+      "mouth": "A",
+      "phone": "Я"
+    },
+    {
+      "start": 11058,
+      "end": 15079,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 15079,
+      "end": 19099,
+      "mouth": "O",
+      "phone": "о"
+    },
+    {
+      "start": 19099,
+      "end": 23120,
+      "mouth": "MBP",
+      "phone": "п"
+    },
+    {
+      "start": 23120,
+      "end": 25784,
+      "mouth": "A",
+      "phone": "я"
+    },
+    {
+      "start": 25784,
+      "end": 31162,
+      "mouth": "C",
+      "phone": "т"
+    },
+    {
+      "start": 31162,
+      "end": 33173,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 33173,
+      "end": 35183,
+      "mouth": "FV",
+      "phone": "в"
+    },
+    {
+      "start": 35183,
+      "end": 37194,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 37194,
+      "end": 39204,
+      "mouth": "C",
+      "phone": "с"
+    },
+    {
+      "start": 39204,
+      "end": 41868,
+      "mouth": "MBP",
+      "phone": "м"
+    },
+    {
+      "start": 41868,
+      "end": 44582,
+      "mouth": "E",
+      "phone": "е"
+    },
+    {
+      "start": 44582,
+      "end": 47246,
+      "mouth": "C",
+      "phone": "т"
+    },
+    {
+      "start": 47246,
+      "end": 52624,
+      "mouth": "A",
+      "phone": "а"
+    },
+    {
+      "start": 52624,
+      "end": 57952,
+      "mouth": "C",
+      "phone": "н"
+    },
+    {
+      "start": 57952,
+      "end": 63330,
+      "mouth": "E",
+      "phone": "е"
+    },
+    {
+      "start": 63330,
+      "end": 75895,
+      "mouth": "rest",
+      "phone": "?"
+    }
+  ]
+}

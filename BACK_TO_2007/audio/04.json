@@ -1,0 +1,132 @@
+{
+  "text": "Пап… а можно я тебя обниму?",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 6400,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 6400,
+      "end": 19200,
+      "mouth": "A",
+      "phone": ""
+    },
+    {
+      "start": 19200,
+      "end": 25600,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 25600,
+      "end": 49600,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 49600,
+      "end": 65600,
+      "mouth": "A",
+      "phone": ""
+    },
+    {
+      "start": 65600,
+      "end": 92800,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 92800,
+      "end": 97600,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 97600,
+      "end": 102400,
+      "mouth": "O",
+      "phone": ""
+    },
+    {
+      "start": 102400,
+      "end": 105600,
+      "mouth": "SH",
+      "phone": ""
+    },
+    {
+      "start": 105600,
+      "end": 108800,
+      "mouth": "C",
+      "phone": ""
+    },
+    {
+      "start": 108800,
+      "end": 113600,
+      "mouth": "A",
+      "phone": ""
+    },
+    {
+      "start": 113600,
+      "end": 116800,
+      "mouth": "C",
+      "phone": ""
+    },
+    {
+      "start": 116800,
+      "end": 121600,
+      "mouth": "E",
+      "phone": ""
+    },
+    {
+      "start": 121600,
+      "end": 124800,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 124800,
+      "end": 132800,
+      "mouth": "A",
+      "phone": ""
+    },
+    {
+      "start": 132800,
+      "end": 136000,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 136000,
+      "end": 139200,
+      "mouth": "C",
+      "phone": ""
+    },
+    {
+      "start": 139200,
+      "end": 142400,
+      "mouth": "E",
+      "phone": ""
+    },
+    {
+      "start": 142400,
+      "end": 145600,
+      "mouth": "MBP",
+      "phone": ""
+    },
+    {
+      "start": 145600,
+      "end": 153600,
+      "mouth": "U",
+      "phone": ""
+    },
+    {
+      "start": 153600,
+      "end": 157991,
+      "mouth": "rest",
+      "phone": ""
+    }
+  ]
+}

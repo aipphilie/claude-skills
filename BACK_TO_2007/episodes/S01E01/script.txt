@@ -1,0 +1,40 @@
+salt|George|warmly|Сынок, соль передай.
+freeze|Charlie|quietly|Я чуть не уронил солонку.
+loss|Charlie|sadly|Я похоронил отца восемнадцать лет назад.
+evicted|Charlie|storytelling|Вчера мне было тридцать четыре. Я сдавал ключи от своей квартиры.
+debt|Charlie|bitterly|Поручился за лучшего друга. Лёха пропал, а пять миллионов долга достались мне.
+box|Charlie|quietly|От всей моей жизни остались три коробки.
+found|Charlie|surprised|На дне последней лежала папина тетрадь.
+mileage|Charlie|storytelling|Отец водил грузовик. Записывал каждый рейс. Куда ездил, сколько солярки спалил.
+sunday|Charlie|puzzled|А напротив каждого воскресенья стоял вопросительный знак.
+visit|Charlie|storytelling|Я заехал к крёстному. Он у папы работал диспетчером.
+ask|Charlie|curious|Крёстный, что за вопросы на полях?
+reply|Brian|thoughtful|Дай гляну. Странно. В воскресенье у него всегда был выходной.
+leave|Brian|warmly|Оставь, я у наших поспрашиваю.
+take|Charlie|softly|Я её с собой заберу. Тут папин почерк.
+photo|Charlie|curious|Уже в машине я нащупал что-то под обложкой.
+mirror|Charlie|tense|Фотография. Папин грузовик. За рулём кто-то другой.
+reflect|Charlie|confused|А в зеркале... кто-то деньги пересчитывает.
+call|Charlie|urgent|Алло, крёстный? Я тут фотку нашёл. Сейчас скину.
+lights|Charlie|tense|Я даже не успел нажать «отправить».
+missing|Charlie|whispering|Кто-то вытащил тетрадь. У него на руке не хватало двух пальцев.
+wake|George|calling out|Вставай, чемпион! В школу опоздаешь!
+room|Charlie|in disbelief|Моя комната. Мой старый комп. Даже дырка в обоях от дротика.
+voice|Liam|confused|А что с голосом?
+date|Charlie|shocked|Двенадцатое ноября. Две тысячи седьмой год. Мне опять пятнадцать.
+scar|Charlie|quietly|Шрам на ладони остался. И часы... Встали в минуту удара.
+salt2|George|amused|Сынок, я пока соли дождусь, у меня яичница остынет.
+kitchen|test||Сокровище
+deadline|Charlie|grave|Папа погибнет в рейсе тринадцатого февраля. Я эту дату наизусть знаю.
+days|Charlie|determined|У меня девяносто три дня.
+stop|Liam|pleading|Пап, а если ты с работы уйдёшь?
+bills|George|gentle|А кормить вас кто будет? Ты, что ли?
+coins|Charlie|dryly|В кармане восемнадцать рублей. Отличный кормилец.
+game|Charlie|thoughtful|Хотя... Лёха давно хотел купить у меня диск с моей любимой игрой.
+rumble|Charlie|tense|И тут я услышал знакомый грохот.
+window|Liam|concerned|Пап, а ты на чём вчера домой приехал?
+bus|George|matter-of-fact|На автобусе. А что?
+truck|Liam|nervous|У тебя на машине номер сто семнадцать?
+number|George|curious|Ну да. А что такое?
+pass|Liam|alarmed|Он сейчас мимо нашего дома проехал.
+keys|George|stunned|Как проехал? Ключи-то у меня.

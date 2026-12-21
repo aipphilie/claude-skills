@@ -1,0 +1,50 @@
+prev_loss|Charlie|sadly|Я похоронил отца восемнадцать лет назад.
+prev_secret|George|warmly|Помнишь наш с тобой секрет? Два коротких, один длинный. Это я.
+prev_lie|Liam|hesitant|А папы... папы дома нет.
+prev_threat|Eric|coldly|Нет? Тогда кто у вас в окне стоит?
+bell|SFX|ring|Два коротких звонка, один длинный
+hush|George|whispering|Тихо. Свет погаси.
+hole|Charlie|tense|Папа заглянул в глазок. И отступил от двери.
+who|Liam|whispering|Пап, кто там?
+alone|George|concerned|Лёшка, ты там один?
+outside|Chris|confused|Ну да. А что, надо было с родителями?
+name|Charlie|relieved|Лёха! Господи, я же к нему на гонки собирался.
+lock|George|serious|А ну, заходи. Быстро!
+scold|Liam|angry|Ты откуда знаешь, как папа звонит?
+man|Chris|confused|Мужик на лестнице попросил. Сказал, два коротких, один длинный. У него руки заняты были.
+carry|George|tense|Чем заняты?
+box|Chris|casually|Он коробку держал. Из-под телека.
+stairs|Charlie|tense|Папа рванул вниз. Я за ним.
+empty|Charlie|quietly|Под лестницей валялась коробка. Пустая.
+glass|George|serious|Стой. Не наступи.
+find|Charlie|surprised|В пыли блестело стёклышко. С краю полоска чёрной изоленты.
+missing|George|worried|Сынок, а где Лёшка?
+crash|SFX|slam|Хлопок двери
+panic|Liam|alarmed|Лёха!
+back|Charlie|breathless|Мы оставили его одного. У нас на кухне. С обоими путевыми листами.
+gone|Charlie|tense|На столе их не было.
+fist|Liam|angry|Куда ты их дел?!
+what|Chris|nervous|Ты чего? Отпусти!
+show|Liam|angry|Покажи, что в руке!
+open|Charlie|sadly|Он разжал кулак. Там была маленькая машинка.
+toy|Chris|hurt|Ты ж красную хотел. Я у Пашки выменял. На обе свои.
+father|George|serious|Бумаги у меня. Я их в карман сунул.
+blame|Charlie|sadly|Я его чуть не ударил. За то, что он сделает через девятнадцать лет.
+sorry|Liam|softly|Лёх... прости. Я дурак.
+reply|Chris|dryly|Да я в курсе.
+keep|Chris|quietly|Машинку-то возьми. А то я зря, что ли, две отдал?
+give|Charlie|softly|В тот вечер я впервые за много лет обнял лучшего друга.
+game|Chris|amused|Слушай, если ты так каждый раз проигрывать будешь, я играть не стану!
+bridge|Charlie|amused|Через полчаса мы с Лёхой в седьмой раз улетели с моста.
+hit|Liam|laughing|Да тормози ты!
+stop|Chris|confused|Погоди. Вот так же блестело.
+where|Liam|curious|Где?
+hint|Chris|serious|У мужика. Из коробки торчало. Я ещё подумал, зачем он меня снимает?
+cut|Charlie|tense|Я вспомнил чёрную изоленту. И дырку в картоне.
+reason|Liam|nervous|Пап, а если он хотел снять, кто откроет дверь?
+pull|George|grave|Лёш, ты ему сказал, в какой мы квартире живём?
+wrong|Chris|confused|Нет. Он сам знал. У него список был.
+ask|George|tense|Какой список?
+answer|Chris|nervous|Ну, адреса. Наш дом, ваша квартира. А строчкой ниже...
+last|Liam|whispering|Что там было?
+voice|Chris|quietly|Мой адрес. И рядом... галочка стояла.

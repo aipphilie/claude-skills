@@ -1,0 +1,53 @@
+prev_loss|Charlie|sadly|Я похоронил отца восемнадцать лет назад.
+prev_pass|Liam|alarmed|Он сейчас мимо нашего дома проехал.
+prev_keys|George|stunned|Как проехал? Ключи-то у меня.
+theft|Liam|urgent|Пап, звони в милицию! У тебя машину угнали!
+spare|George|calmly|Да погоди ты. В диспетчерской второй комплект.
+dial|SFX|keys|Набор номера базы
+line|George|curious|Слушай, а кто у нас на сто семнадцатой?
+radio|Brian|casually|Так ты ж на ней и выехал. Минут двадцать назад.
+silence|George|stunned|А я, по-твоему, откуда звоню?
+hold|George|tense|Алло? Слышишь меня?
+book|Charlie|storytelling|Папа достал ту самую тетрадь, которую у меня забрали после аварии.
+yesterday|Liam|curious|Пап, а вчера ты где был?
+bike|George|amused|Ну ты даёшь. Мы ж тебе велик чинили. Ты ещё весь в мазуте был.
+memory|Charlie|softly|Точно. Цепь я отмыл. А вот куртку мама так и не отстирала.
+beg|Liam|pleading|Пап, давай ты сегодня останешься дома. Ну хоть сегодня.
+concern|George|gently|Ты что, малой? За меня боишься?
+again|Charlie|sadly|Как ему сказать, что я уже один раз его не дождался?
+secret|George|warmly|Помнишь наш с тобой секрет? Два коротких, один длинный. Это я.
+promise|George|serious|Я сегодня копии путевых листов попрошу. А ты давай, дуй в школу.
+school|Charlie|wryly|Мне тридцать четыре года. И я опять опоздал на алгебру.
+desk|Chris|playful|Давай рюкзак. Я тебе место занял.
+face|Charlie|tense|Лёха. Из-за него я потерял квартиру.
+pocket|Charlie|sadly|А сейчас он мне полбулки оставил. С изюмом. Как я люблю.
+food|Chris|amused|Ну, ты ж без завтрака вечно. Бери, я уже свою слопал.
+deal|Liam|hesitant|Слушай, ты ещё хочешь мой диск с гонками?
+price|Chris|excited|Да ты что! А сколько?
+hundred|Liam|confident|Сотку. И он твой.
+pay|Chris|playful|Держи. Только у меня условие.
+echo|Chris|softly|Ты просто распишись. Мы же друзья.
+snap|Liam|angry|Я ничего подписывать не буду!
+startle|Chris|confused|Да ты чего? Чего подписывать?
+terms|Liam|nervous|Какое условие?
+race|Chris|laughing|Придёшь вечером и пройдёшь мне этот чёртов мост!
+stay|Liam|softly|Лёх... Я приду. Только давай, как раньше. По очереди.
+joke|Chris|laughing|Ага. До первой аварии!
+note|Charlie|quietly|Он засмеялся. А я впервые подумал, что и Лёху ещё можно спасти.
+count|Charlie|thoughtful|Сто восемнадцать рублей. Завтра на рынок. Узнаю, почём там диски.
+mirror|Charlie|tense|Утром я боялся, что папа не вернётся. А вечером он сам боялся.
+proof|George|quietly|Сынок, глянь. Чья подпись?
+test|Liam|confused|Ну, твоя. У меня в дневнике такая же.
+paper|George|grave|Воскресенье. Я с тобой велик чиню, а тут я за город три ходки сделал.
+fuel|Charlie|tense|На папу списали сто сорок литров солярки.
+second|George|quietly|А теперь глянь на второй листок. Его мне по ошибке дали.
+same|Liam|puzzled|Тут тоже твоя подпись.
+date|George|serious|Ты на дату посмотри.
+reveal|Charlie|whispering|Восемнадцатое ноября. Следующее воскресенье.
+end|George|grave|Я ещё никуда не ездил, сынок. А груз уже сдал.
+window2|Charlie|whispering|Папа подошёл к окну. И тут у нас зазвонил домашний.
+hello|Liam|nervous|Алло?
+caller|Eric|serious|Отца позови. Ему сегодня лишний листок дали.
+lie|Liam|hesitant|А папы... папы дома нет.
+threat|Eric|coldly|Нет? Тогда кто у вас в окне стоит?
+bell|SFX|door|Два коротких звонка. Один длинный.

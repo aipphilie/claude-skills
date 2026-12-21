@@ -1,0 +1,47 @@
+[
+  {
+    "file": "01_hero.png",
+    "row": 2,
+    "panel": "left_2007_right_2026"
+  },
+  {
+    "file": "02_father.png",
+    "row": 1,
+    "panel": "right_only"
+  },
+  {
+    "file": "03_mother.png",
+    "row": 1,
+    "panel": "right_only"
+  },
+  {
+    "file": "04_sister.png",
+    "row": 1,
+    "panel": "right_only"
+  },
+  {
+    "file": "05_godfather.png",
+    "row": 2,
+    "panel": "left_2007_right_2026"
+  },
+  {
+    "file": "06_friend.png",
+    "row": 3,
+    "panel": "left_2007_right_2026"
+  },
+  {
+    "file": "07_wife.png",
+    "row": 3,
+    "panel": "left_2007_right_2026"
+  },
+  {
+    "file": "08_director.png",
+    "row": 1,
+    "panel": "right_only"
+  },
+  {
+    "file": "09_driver.png",
+    "row": 1,
+    "panel": "left_2007_right_2026"
+  }
+]

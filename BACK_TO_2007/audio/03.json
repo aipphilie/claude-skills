@@ -1,0 +1,180 @@
+{
+  "text": "Я уже забыл, как он шутит.",
+  "rate": 48000,
+  "cues": [
+    {
+      "start": 0,
+      "end": 6720,
+      "mouth": "rest",
+      "phone": ""
+    },
+    {
+      "start": 6720,
+      "end": 8640,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 8640,
+      "end": 10560,
+      "mouth": "A",
+      "phone": "Я"
+    },
+    {
+      "start": 10560,
+      "end": 14400,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 14400,
+      "end": 18240,
+      "mouth": "U",
+      "phone": "у"
+    },
+    {
+      "start": 18240,
+      "end": 22080,
+      "mouth": "SH",
+      "phone": "ж"
+    },
+    {
+      "start": 22080,
+      "end": 25920,
+      "mouth": "E",
+      "phone": "е"
+    },
+    {
+      "start": 25920,
+      "end": 29760,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 29760,
+      "end": 33600,
+      "mouth": "C",
+      "phone": "з"
+    },
+    {
+      "start": 33600,
+      "end": 37440,
+      "mouth": "A",
+      "phone": "а"
+    },
+    {
+      "start": 37440,
+      "end": 41280,
+      "mouth": "MBP",
+      "phone": "б"
+    },
+    {
+      "start": 41280,
+      "end": 45120,
+      "mouth": "E",
+      "phone": "ы"
+    },
+    {
+      "start": 45120,
+      "end": 48960,
+      "mouth": "L",
+      "phone": "л"
+    },
+    {
+      "start": 48960,
+      "end": 59520,
+      "mouth": "rest",
+      "phone": "."
+    },
+    {
+      "start": 59520,
+      "end": 64320,
+      "mouth": "rest",
+      "phone": "."
+    },
+    {
+      "start": 64320,
+      "end": 67200,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 67200,
+      "end": 70080,
+      "mouth": "C",
+      "phone": "к"
+    },
+    {
+      "start": 70080,
+      "end": 72960,
+      "mouth": "A",
+      "phone": "а"
+    },
+    {
+      "start": 72960,
+      "end": 75840,
+      "mouth": "C",
+      "phone": "к"
+    },
+    {
+      "start": 75840,
+      "end": 78384,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 78384,
+      "end": 80976,
+      "mouth": "O",
+      "phone": "о"
+    },
+    {
+      "start": 80976,
+      "end": 83520,
+      "mouth": "C",
+      "phone": "н"
+    },
+    {
+      "start": 83520,
+      "end": 87360,
+      "mouth": "rest",
+      "phone": " "
+    },
+    {
+      "start": 87360,
+      "end": 91200,
+      "mouth": "SH",
+      "phone": "ш"
+    },
+    {
+      "start": 91200,
+      "end": 95040,
+      "mouth": "U",
+      "phone": "у"
+    },
+    {
+      "start": 95040,
+      "end": 98880,
+      "mouth": "C",
+      "phone": "т"
+    },
+    {
+      "start": 98880,
+      "end": 102720,
+      "mouth": "E",
+      "phone": "и"
+    },
+    {
+      "start": 102720,
+      "end": 106560,
+      "mouth": "C",
+      "phone": "т"
+    },
+    {
+      "start": 106560,
+      "end": 114240,
+      "mouth": "rest",
+      "phone": "."
+    }
+  ]
+}
